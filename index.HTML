@@ -1,0 +1,3784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAMMS One‑File FULL GOD MODE</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+
+  <style>
+    :root{
+      --blue:#0b3a8f;
+      --blue2:#1559d6;
+      --bg:#f5f7fc;
+      --card:#ffffff;
+      --muted:#64748b;
+      --text:#0f172a;
+      --border:#e5e7eb;
+      --danger:#dc2626;
+      --good:#16a34a;
+      --warn:#b45309;
+      --radius:16px;
+      --shadow:0 10px 28px rgba(15,23,42,.08);
+      --shadow2:0 4px 14px rgba(15,23,42,.06);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    header{
+      padding:14px 16px;
+      background:linear-gradient(135deg,var(--blue2),var(--blue));
+      color:#fff;
+      position:sticky; top:0; z-index:30;
+      box-shadow:0 12px 32px rgba(0,0,0,.18);
+    }
+    .top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    h1{margin:0;font-size:18px;letter-spacing:.2px}
+    .sub{font-size:11px;opacity:.96;margin-top:2px}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav a{
+      color:#fff;text-decoration:none;font-size:12px;font-weight:900;
+      padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      transition:.15s ease;
+    }
+    nav a.active, nav a:hover{background:rgba(255,255,255,.26);transform:translateY(-1px)}
+    .container{max-width:1600px;margin:0 auto;padding:14px}
+    .card{
+      background:var(--card);
+      border:1px solid rgba(229,231,235,.92);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow2);
+      padding:14px;
+    }
+    .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .controls.spread{justify-content:space-between}
+    input,select,button,textarea{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:700;
+      outline:none;
+      background:#fff;
+    }
+    input:focus,select:focus,textarea:focus{
+      border-color:rgba(21,89,214,.55);
+      box-shadow:0 0 0 4px rgba(21,89,214,.14);
+    }
+    button{
+      cursor:pointer;
+      border:none;
+      color:#fff;
+      background:linear-gradient(180deg,var(--blue2),var(--blue));
+      box-shadow:0 10px 20px rgba(21,89,214,.18);
+      transition:transform .08s ease, filter .15s ease;
+    }
+    button:hover{filter:brightness(1.05)}
+    button:active{transform:translateY(1px)}
+    button.ghost{background:#fff;color:var(--text);border:1px solid var(--border);box-shadow:none}
+    button.danger{background:linear-gradient(180deg,#ef4444,#b91c1c); box-shadow:0 8px 18px rgba(239,68,68,.35);}
+    button.good{background:linear-gradient(180deg,#22c55e,#15803d); box-shadow:0 8px 18px rgba(34,197,94,.35);}
+    button.smallbtn{padding:6px 10px;border-radius:10px;font-size:11px}
+    .small{font-size:11px;color:var(--muted);font-weight:700}
+    .hidden{display:none !important}
+    .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+    .k{color:var(--muted);font-size:12px;font-weight:900}
+    .v{font-size:22px;font-weight:900;color:var(--blue);margin-top:5px}
+    .grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .table-wrap{
+      background:#fff;border:1px solid rgba(229,231,235,.92);border-radius:var(--radius);
+      overflow:auto;box-shadow:var(--shadow);position:relative;
+    }
+    table{
+      border-collapse:separate;border-spacing:0;width:100%;
+      min-width:1600px;font-size:12px;
+    }
+    th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:center;white-space:nowrap}
+    th {
+      background: linear-gradient(135deg, var(--blue2), var(--blue));
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    td.left{text-align:left;white-space:normal}
+    tr:hover{background:#f8fafc;cursor:pointer}
+    tr.archived{opacity:.58}
+    tr.lbrmatch{background:#fff1f2}
+    tr.lbrflag{background:#ffe4e6}
+    tr.lbrmatch:hover{background:#ffe4e6}
+    tr.lbrflag:hover{background:#fecdd3}
+    .badge{
+      display:inline-block;padding:2px 8px;border-radius:999px;font-weight:900;font-size:11px;border:1px solid #e5e7eb
+    }
+    .badge.lbr{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+    .badge.unmatched{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+    .badge.flag{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+    .badge.soft{background:#fff7ed;color:#b45309;border-color:#fed7aa}
+    .badge.arch{background:#f3f4f6;color:#111827;border-color:#e5e7eb}
+    .timeline{list-style:none;padding:0;margin:0}
+    .timeline li{padding:10px;border:1px solid #e5e7eb;border-radius:12px;margin-bottom:8px;background:#fff}
+    .trow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .tmeta{font-size:11px;color:var(--muted);font-weight:700}
+    .taction{font-weight:900}
+    .details{font-size:12px;margin-top:6px;white-space:pre-wrap}
+    .toast{
+      position:fixed;right:14px;bottom:14px;z-index:60;
+      background:#0f172a;color:#fff;padding:12px 14px;border-radius:14px;
+      box-shadow:0 14px 34px rgba(0,0,0,.22);font-weight:800;font-size:12px;
+      opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;
+    }
+    .toast.show{opacity:1;transform:translateY(0)}
+    .modalback{
+      position:fixed;inset:0;background:rgba(0,0,0,.38);display:none;align-items:center;justify-content:center;
+      padding:18px;z-index:70;
+    }
+    .modal{
+      background:#fff;width:min(940px,96vw);border-radius:16px;padding:14px;border:1px solid #e5e7eb;
+      box-shadow:0 20px 60px rgba(0,0,0,.26);
+      max-height:92vh;overflow:auto;
+    }
+    .chartbox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    canvas{max-width:100%}
+    .pill{
+      display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#eef3ff;
+      color:#0b3a8f;font-size:11px;font-weight:900;border:1px solid #dbe7ff;
+    }
+    .picklist{
+      max-height:340px;overflow:auto;border:1px solid var(--border);border-radius:14px;padding:10px;background:#fff;
+    }
+    .pickitem{
+      display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:10px;border:1px solid #eef2f7;margin-bottom:8px;
+    }
+    .pickitem:hover{background:#f8fafc}
+    .picker-meta{font-size:11px;color:var(--muted);margin-top:3px}
+    .preview{
+      width:100%;height:220px;object-fit:contain;border-radius:14px;border:2px solid #c7d2fe;background:#f8fafc;
+      padding:6px;box-shadow:0 6px 16px rgba(15,23,42,.14);
+    }
+    .preview.small{height:150px}
+    .signature{
+      min-height:62px;border-bottom:1px solid #111827;margin-top:24px
+    }
+    /* --- PREMIUM HEADERS --- */
+    .premium-head {
+      background: linear-gradient(135deg, var(--blue2), var(--blue));
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: -4px 0 12px 0;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 6px 16px rgba(21, 89, 214, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .premium-head.red {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.25);
+    }
+    @media (max-width: 1100px){
+      .grid2,.chartbox{grid-template-columns:1fr}
+      table{min-width:1450px}
+    }
+
+/* ===== PAF PRINT FIX ===== */
+@media print {
+  body * { visibility:hidden !important; }
+  #pafPrint, #pafPrint * { visibility:visible !important; }
+  #pafPrint { position:absolute; left:0; top:0; width:100%; }
+
+  #pafPrint .paf-page {
+    page-break-after: always;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 5mm;
+    width: 100%;
+  }
+
+  #pafPrint .paf-form {
+    border: 1px solid #000;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 5mm;
+    overflow: hidden;
+    background: #fff;
+    min-height: 130mm;
+  }
+
+  #pafPrint .paf-head {
+    text-align: center;
+    font-weight: 800;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  #pafPrint .paf-sub {
+    text-align: center;
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  #pafPrint .paf-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+  }
+
+  #pafPrint .paf-grid td {
+    border: 1px solid #000;
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+
+  #pafPrint .paf-label { font-weight: 800; width: 18%; }
+  #pafPrint .paf-value { width: 32%; }
+
+  #pafPrint .paf-note {
+    margin-top: 6px;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  #pafPrint .paf-items {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8px;
+    margin-top: 6px;
+  }
+
+  #pafPrint .paf-items th,
+  #pafPrint .paf-items td {
+    border: 1px solid #000;
+    padding: 3px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #pafPrint .paf-items th { background: #f3f3f3; }
+
+  #pafPrint .paf-total {
+    font-weight: 800;
+    text-align: right;
+    font-size: 9px;
+    margin-top: 3px;
+  }
+
+  #pafPrint .paf-rules {
+    margin-top: 6px;
+    font-size: 8px;
+    line-height: 1.3;
+  }
+
+  #pafPrint .paf-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 10px;
+    font-size: 8px;
+  }
+
+  #pafPrint .paf-sign { flex: 1; }
+  #pafPrint .paf-sign-title { font-weight: 800; }
+  #pafPrint .paf-line {
+    border-bottom: 1px solid #000;
+    height: 16px;
+    margin-top: 26px;
+  }
+  #pafPrint .paf-sign-name { margin-top: 4px; }
+}
+/* --- EMP STATUS BADGE & AUDIT HIGHLIGHT --- */
+    .badge-active {
+      background: linear-gradient(180deg, #22c55e, #15803d);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(34,197,94,.3);
+      font-weight: 900;
+    }
+    .badge-resigned {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(239,68,68,.3);
+      font-weight: 900;
+    }
+    tr.audited-row td {
+      background-color: #dcfce7 !important; /* Light Green */
+    }
+    tr.audited-row:hover td {
+      background-color: #bbf7d0 !important; /* Medyo dark na light green pag na-hover */
+    }
+</style>
+</head>
+<body>
+<header class="no-print">
+  <div class="top">
+    <div>
+      <h1>FAMMS One‑File FULL GOD MODE</h1>
+      <div class="sub">Offline • IndexedDB • Virtual Scroll • Smart LBR • Premium 2-up PAF</div>
+    </div>
+    <nav>
+      <a href="#home" id="navHome">Home</a>
+      <a href="#entry" id="navEntry">Data Entry</a>
+      <a href="#asset" id="navAsset">Asset</a>
+      <a href="#paf" id="navPaf">PAF</a>
+      <a href="#lbr" id="navLbr">LBR</a>
+<a href="#catalog" id="navCatalog" onclick="setView('viewCatalog'); renderCatalog();">📸 Photo Catalog</a>
+
+
+
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <section id="viewHome">
+    <div class="card no-print">
+      <div class="controls">
+        <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm,.csv" />
+        <input type="text" id="uploadedBy" placeholder="Uploaded by (name/email)" style="min-width:240px" />
+        <button id="btnImport">Import File</button>
+        <progress id="prog" value="0" max="100" style="width:280px"></progress>
+        <span class="small" id="progTxt"></span>
+      </div>
+      <div class="small" id="importInfo">Ready. Import scans all sheets and detects headers automatically.</div>
+      <div class="controls" style="margin-top:10px">
+        <button class="ghost" id="btnBackup">Export Backup JSON</button>
+        <input type="file" id="restoreInput" accept=".json" class="ghost" />
+        <button class="ghost" id="btnRestore">Restore Backup JSON</button>
+        <button class="danger" id="btnWipe">Wipe Local Database</button>
+      </div>
+    </div>
+
+    <div class="summary">
+      <div class="card"><div class="k">TOTAL ASSETS</div><div class="v" id="s_total">0</div></div>
+      <div class="card"><div class="k">TOTAL VALUE</div><div class="v" id="s_value">0</div></div>
+      <div class="card"><div class="k">TOP STATUS</div><div class="v" id="s_status">-</div></div>
+      <div class="card"><div class="k">TOP DEPARTMENT</div><div class="v" id="s_dept">-</div></div>
+      <div class="card"><div class="k">LBR LINES</div><div class="v" id="s_lbr">0</div></div>
+      <div class="card"><div class="k">AUDIT COUNTED</div><div class="v" id="s_audit">0</div></div>
+      <div class="card"><div class="k">AUDIT %</div><div class="v" id="s_auditPct">0%</div></div>
+      <div class="card"><div class="k">CLEARED EMP</div><div class="v" id="s_cleared">0</div></div>
+      <div class="card"><div class="k">UNCLEARED EMP</div><div class="v" id="s_uncleared">0</div></div>
+    </div>
+
+    <div id="govPanel" class="card" style="margin:12px 0"></div>
+
+    <div class="card" style="margin-bottom: 12px;">
+      <div class="controls">
+        <input type="text" id="q" placeholder="Search: barcode / asset no / description / serial / PO" style="min-width:320px; flex: 1;" />
+        
+        <select id="dept"><option value="ALL">ALL DEPARTMENTS</option></select>
+        <select id="emp"><option value="ALL">ALL EMPLOYEES</option></select>
+        <select id="status"><option value="ALL">ALL STATUS</option></select>
+        <select id="disp"><option value="ALL">ALL DISPOSITIONS</option></select>
+        <select id="loc"><option value="ALL">ALL LOCATIONS</option></select>
+        <label class="small" style="display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:12px;background:#fff">
+          <input type="checkbox" id="showArchived" /> Show Archived
+        </label>
+        <button class="ghost" id="btnClearFilters">Clear Filters</button>
+        <select id="rowLimit">
+          <option value="200">Show 200</option>
+          <option value="500" selected>Show 500</option>
+          <option value="1000">Show 1000</option>
+          <option value="0">Show ALL</option>
+        </select>
+        <button class="ghost" id="btnRefresh">Refresh</button>
+        <button id="btnExport">Export Filtered</button>
+      </div>
+      <div class="small" style="margin-top: 8px;">
+        Click a row to open Asset. Double-click a row to edit. <span class="badge flag">RED</span> = LBR exists.
+        <span class="badge arch">ARCHIVED</span> hidden by default.
+      </div>
+    </div>
+<!-- MINI AUDIT PROGRESS TRACKER -->
+    <div id="miniAuditSummary" class="controls" style="overflow-x: auto; flex-wrap: nowrap; padding: 10px 14px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 12px; box-shadow: var(--shadow2);">
+      <!-- Dito papasok ang JS generated employee progress pills -->
+    </div>
+<div style="background: #0b3a8f; color: white; padding: 15px; border-radius: 10px; margin-top: 15px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+  <div style="display: flex; align-items: center; gap: 15px;">
+    <div style="font-size: 20px;">🚀</div>
+    <div style="flex: 1;">
+      <div style="font-size: 11px; font-weight: 900; margin-bottom: 5px; opacity: 0.8;">QUICK AUDIT MODE:</div>
+      <div style="display: flex; gap: 8px;">
+        <input type="text" id="scannerInput" placeholder="Click here for physical scanner..." 
+               style="flex: 1; padding: 10px; border: none; border-radius: 5px; color: #000; font-weight: 900;"
+               onkeypress="handleQuickAudit(event)">
+        <button onclick="startCameraScanner()" style="background: #22c55e; border: none; padding: 10px 15px; border-radius: 5px; color: white; cursor: pointer; font-weight: 900;">📷 OPEN CAMERA</button>
+      </div>
+    </div>
+    <div id="scannerStatus" style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 800; min-width: 120px; text-align: center;">
+      READY
+    </div>
+  </div>
+  
+  <div id="reader" style="width: 100%; margin-top: 10px; border-radius: 8px; overflow: hidden; display: none;"></div>
+</div>
+  <div id="scannerStatus" style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px; font-size: 12px; font-weight: 800; min-width: 150px; text-align: center;">
+    READY TO SCAN
+  </div>
+</div>
+    <div class="table-wrap" id="homeTableWrap" style="margin-top:12px;max-height:72vh">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>Audit</th><th>Barcode</th><th>Asset No</th><th>PO No</th><th>Description</th><th>Brand</th><th>Model</th><th>Qty</th><th>UOM</th><th>Unit Price</th><th>Total Amount</th><th>Dept</th><th>Employee</th><th>Emp Status</th><th>Clearance</th><th>Location</th><th>Status</th><th>Disposition</th><th>Serial</th><th>LBR</th><th>Updated</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <section id="viewEntry" class="hidden">
+    <div class="card">
+ <div class="premium-head" style="margin-bottom: 16px;">📝 Data Entry (Manual)</div>
+
+      <div class="small">Manual asset save supports photo compression and auto-totaling. Works offline.</div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card">
+        <h3 style="margin:0 0 10px 0"></h3>
+        <div class="premium-head" style="margin-bottom: 16px;">Add / Update Asset</div>
+
+        <div class="row2">
+          <input id="e_barcode" placeholder="Barcode Number *" />
+          <input id="e_assetno" placeholder="Asset No" />
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="e_po" placeholder="PO Number" />
+          <input id="e_serial" placeholder="Serial Number" />
+        </div>
+        <input id="e_desc" placeholder="Asset Description" style="margin-top:8px;width:100%" />
+        <div class="row2" style="margin-top:8px">
+          <input id="e_brand" placeholder="Brand" list="dl_brand"/>
+          <input id="e_model" placeholder="Model" list="dl_model"/>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="e_uqty" type="number" step="0.01" placeholder="Qty (default 1)" />
+          <input id="e_uom" placeholder="UOM" value="PCS" list="dl_uom"/>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="e_unit" type="number" step="0.01" placeholder="Unit Price" />
+          <input id="e_total" type="number" step="0.01" placeholder="Total Amount (auto)" readonly />
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="e_dept" placeholder="Accountable Department" list="dl_dept"/>
+          <input id="e_emp" placeholder="Accountable Employee" list="dl_emp"/>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="e_loc" placeholder="Location" list="dl_loc"/>
+          <input id="e_desig" placeholder="Designation" list="dl_desig"/>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="e_status" placeholder="Status" value="WORKING" list="dl_status"/>
+          <input id="e_disp" placeholder="Disposition" list="dl_disp"/>
+        </div>
+        <input id="e_remarks" placeholder="Remarks" style="margin-top:8px;width:100%" />
+        <div style="margin-top:12px;border:1px dashed var(--border);padding:10px;border-radius:12px">
+          <span class="small">Asset Photo</span>
+          <input type="file" id="e_photo" accept="image/*" style="font-size:11px;margin-top:5px;" />
+          <div id="e_photoPreview" style="margin-top:8px;display:none;">
+            <img id="img_e_preview" class="preview small" alt="Asset photo preview" />
+          </div>
+        </div>
+        <div class="controls" style="margin-top:10px">
+          <button class="ghost" id="btnEntryClearAsset">Clear</button>
+          <button id="btnEntrySaveAsset">Save Asset</button>
+        </div>
+        <div class="small" id="entryAssetMsg"></div>
+      </div>
+
+      <div class="card">
+        <div class="premium-head" style="margin-bottom: 10px;">❗Manual LBR</div>
+
+        <div class="controls">
+          <input type="file" id="el_proof" accept="image/*,application/pdf" class="ghost"/>
+          <button class="ghost" id="btnEntryStartLbrBatch">Start LBR Batch</button>
+          <span class="small" id="entryBatchMsg">No batch started</span>
+        </div>
+        <div class="small" id="entryProofMsg">Attach proof file before starting batch.</div>
+        <div class="row2" style="margin-top:8px">
+          <input id="el_lbrno" placeholder="LBR # *" />
+          <input id="el_date" type="date" />
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="el_barcode" placeholder="Barcode (optional)" />
+          <input id="el_acc" placeholder="Accountable" list="dl_emp"/>
+        </div>
+        <input id="el_desc" placeholder="Asset Description *" style="margin-top:8px;width:100%" />
+        <div class="row2" style="margin-top:8px">
+          <input id="el_qty" type="number" step="0.01" placeholder="Qty" />
+          <input id="el_uom" value="PCS" placeholder="UOM" list="dl_uom"/>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="el_amt" type="number" step="0.01" placeholder="Amount" />
+          <input id="el_dept" placeholder="Department" list="dl_dept"/>
+        </div>
+        <input id="el_remarks" placeholder="Remarks" style="margin-top:8px;width:100%" />
+        <div class="controls" style="margin-top:10px">
+          <button class="ghost" id="btnEntryAddLine">Add to Pending</button>
+          <button id="btnEntrySaveAll">Save All Pending</button>
+        </div>
+        <div class="small">Pending lines:</div>
+        <div class="table-wrap" style="margin-top:10px;max-height:280px">
+          <table id="tblPending" style="min-width:1100px">
+            <thead>
+              <tr>
+                <th>LBR #</th><th>Date</th><th>Barcode</th><th>Description</th><th>Qty</th><th>Amount</th><th>Accountable</th><th>Dept</th><th>Proof</th><th>Remove</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="small" id="entryLbrMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="viewAsset" class="hidden">
+    <div class="grid2">
+      <div class="card">
+        <div class="premium-head" style="margin-top: 24px; margin-bottom: 12px;">⏳ Asset Detail (History)</div>
+        <div class="controls" style="margin-top:0">
+          <input id="assetBarcode" placeholder="Enter Barcode" style="min-width:260px" />
+          <button id="btnLoadAsset">Load</button>
+          <button class="ghost" id="btnPrintBarcode">Print Barcode</button>
+          <button class="ghost" id="btnEditAsset">Edit Asset</button>
+        </div>
+        <div id="assetEditWrap" class="hidden" style="margin-top:12px">
+          <div class="row2">
+            <input id="ae_desc" placeholder="Description">
+            <input id="ae_emp" placeholder="Employee">
+          </div>
+          <div class="row2" style="margin-top:8px">
+            <input id="ae_dept" placeholder="Department">
+            <input id="ae_loc" placeholder="Location">
+          </div>
+          <div style="margin-top:10px;border:1px dashed #e5e7eb;padding:10px;border-radius:12px">
+            <span class="small">Asset Photo</span>
+            <input type="file" id="ae_photo" accept="image/*">
+            <img id="ae_photoPreview" class="preview small" style="display:none;margin-top:8px;" alt="Edited asset preview" />
+          </div>
+          <div class="controls" style="margin-top:10px">
+            <button id="btnAssetSaveEdit">Save Changes</button>
+            <button class="ghost" id="btnAssetCancelEdit">Cancel</button>
+          </div>
+        </div>
+
+        <div class="kv" id="assetKV" style="margin-top:10px"></div>
+
+        <div id="assetPhotoWrap" style="margin-top:12px;display:none;">
+          <div class="small">Asset Photo</div>
+          <img id="assetPhoto" class="preview" alt="Asset photo" />
+        </div>
+        <div class="small" style="margin-top:8px">Timeline merges version updates and events.</div>
+      </div>
+
+      <div class="card">
+          <div class="premium-head" style="margin-top: 24px; margin-bottom: 12px;">Actions</div>
+        <div class="controls" style="margin-top:6px">
+          <button class="ghost" id="btnUnlock">Clear Manual Edits (Unlock)</button>
+          <button class="danger" id="btnArchive">Archive</button>
+          <button class="ghost" id="btnRestoreAsset">Restore</button>
+          <span class="small">Protected edits stay safe from import overwrite.</span>
+        </div>
+
+        <div class="small">Transfers and disposals create timeline events automatically.</div>
+        <hr style="border:none;border-top:1px solid #e5e7eb;margin:10px 0"/>
+
+        <div class="premium-head" style="margin-bottom: 6px;">⏩ Transfer</div>
+
+        <div class="row2">
+          <input id="t_qty" type="number" step="0.01" placeholder="Transfer Qty" />
+          <input id="t_ref" placeholder="FATM No" />
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="t_toDept" placeholder="To Department" list="dl_dept"/>
+          <input id="t_toLoc" placeholder="To Location" list="dl_loc"/>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="t_toEmp" placeholder="To Employee" list="dl_emp"/>
+          <input id="t_toDesig" placeholder="To Designation" list="dl_desig"/>
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="t_date" type="date" />
+          <input id="t_by" placeholder="Performed by" />
+        </div>
+        <textarea id="t_notes" rows="2" style="margin-top:8px;width:100%" placeholder="Notes"></textarea>
+        <button id="btnTransfer" style="margin-top:8px">Submit Transfer</button>
+
+        <hr style="border:none;border-top:1px solid #e5e7eb;margin:12px 0"/>
+        <div class="premium-head" style="margin-bottom: 16px;">Dispose / Loss / Damage</div>
+        
+        <div class="row2">
+          <select id="d_type">
+            <option value="DISPOSAL">DISPOSAL</option>
+            <option value="DAMAGE">DAMAGE</option>
+            <option value="LOSS">LOSS</option>
+          </select>
+          <input id="d_ref" placeholder="Reference No" />
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="d_qty" type="number" step="0.01" placeholder="Qty" />
+          <input id="d_date" type="date" />
+        </div>
+        <div class="row2" style="margin-top:8px">
+          <input id="d_by" placeholder="Performed by" />
+          <span></span>
+        </div>
+        <textarea id="d_notes" rows="2" style="margin-top:8px;width:100%" placeholder="Notes"></textarea>
+        <button id="btnDispose" style="margin-top:8px">Confirm Disposal/Update</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2 style="margin:0 0 8px 0">Timeline</h2>
+      <ul class="timeline" id="timeline"></ul>
+    </div>
+  </section>
+
+  <section id="viewPaf" class="hidden">
+    <div class="card no-print">
+      <div class="premium-head" style="margin-bottom: 16px;">PAF / Accountability PDF Generator</div>
+      
+      <div class="small">Premium PAF layout: one form per page, up to 10 assets per sheet.</div>
+      <div class="controls" style="margin-top:10px">
+        <select id="p_emp" style="min-width:280px"><option value="">Select Employee</option></select>
+        <input id="p_barcode" placeholder="Optional: Barcode (single item only)" style="min-width:240px" />
+        <input id="p_issuedBy" placeholder="Issued by" style="min-width:220px" />
+        <input id="p_date" type="date" />
+        <input id="p_remarks" placeholder="Remarks (e.g. CAPEX 2026)" style="min-width:220px" />
+        <button id="btnGenPaf">Generate</button>
+        <button class="ghost" id="btnPrintPaf" type="button">Print</button>
+      </div>
+      <div class="small" id="p_msg"></div>
+    </div>
+
+    <div class="card no-print" style="margin-top:10px">
+      <div class="controls spread">
+        <div class="controls">
+          <button class="ghost" id="btnPSelectAll">Select All</button>
+          <button class="ghost" id="btnPClear">Clear Selection</button>
+          <input id="p_filter" placeholder="Filter barcode/description" style="min-width:260px"/>
+        </div>
+        <span class="pill" id="p_count">0 selected</span>
+      </div>
+      <div class="small">Tick barcode(s) to include. If none selected, the selected employee's assets are used.</div>
+      <div id="p_pick" class="picklist"></div>
+    </div>
+
+    <div id="pafPrint" class="card" style="margin-top:10px"></div>
+  </section>
+
+  <section id="viewLbr" class="hidden">
+    <div class="card">
+      <div class="premium-head" style="margin-bottom: 16px;">LBR Tagging (Import + Records)</div>
+      
+      <div class="small">Smart matching: Barcode → fallback similarity (Accountable + Description) → unmatched.</div>
+      <div class="controls" style="margin-top:10px">
+        <input type="file" id="lbrFileInput" accept=".xlsx,.xls,.xlsm,.csv" />
+        <input type="text" id="lbrUploadedBy" placeholder="Uploaded by (name/email)" style="min-width:240px" />
+        <button id="btnImportLbr">Import LBR File</button>
+        <button class="ghost" id="btnLbrTemplate">Download LBR Template (CSV)</button>
+        <button class="ghost" id="btnExportLbr">Export LBR Report (CSV)</button>
+        <progress id="lbrProg" value="0" max="100" style="width:280px"></progress>
+        <span class="small" id="lbrProgTxt"></span>
+      </div>
+      <div class="small" id="lbrInfo"></div>
+    </div>
+
+    <div class="summary">
+      <div class="card"><div class="k">LBR LINES</div><div class="v" id="l_lines">0</div></div>
+      <div class="card"><div class="k">MATCHED</div><div class="v" id="l_matched">0</div></div>
+      <div class="card"><div class="k">UNMATCHED</div><div class="v" id="l_unmatched">0</div></div>
+      <div class="card"><div class="k">TOTAL AMOUNT</div><div class="v" id="l_amount">0</div></div>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <input type="text" id="l_q" placeholder="Search: LBR # / Barcode / Accountable / Description" style="min-width:360px" />
+        <select id="l_lbr"><option value="ALL">ALL LBR #</option></select>
+        <select id="l_dept"><option value="ALL">ALL DEPARTMENTS</option></select>
+        <select id="l_match"><option value="ALL">ALL</option><option value="MATCHED">MATCHED</option><option value="UNMATCHED">UNMATCHED</option></select>
+        <select id="l_flag"><option value="ALL">ALL FLAGS</option><option value="FLAGGED">FLAGGED (DEEP RED)</option><option value="OK">OK</option></select>
+        <button class="ghost" id="btnRefreshLbr">Refresh</button>
+        <select id="lbrRowLimit" title="LBR row limit">
+          <option value="200">Show 200</option>
+          <option value="500" selected>Show 500</option>
+          <option value="1000">Show 1000</option>
+          <option value="0">Show ALL</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:12px;max-height:72vh" id="lbrTableWrap">
+      <table id="tblLbr" style="min-width:1600px">
+        <thead>
+          <tr>
+            <th>LBR #</th><th>Date Submitted</th><th>Barcode</th><th>Description</th><th>Qty</th><th>UOM</th><th>Amount</th><th>Accountable</th><th>Department</th><th>Match</th><th>Flag</th><th>Remarks</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<section id="viewCatalog" class="view hidden">
+  <div class="premium-head" style="margin-bottom: 16px;">📸 Asset Photo Catalog</div>
+  <div class="controls" style="margin-bottom: 16px; display: flex; gap: 10px;">
+    <input type="text" id="catSearch" placeholder="Search barcode or description..." style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+    <button class="ghost" onclick="renderCatalog()">🔄 Refresh</button>
+  </div>
+  <div id="catalogGrid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;"></div>
+</section>
+
+
+<div class="toast" id="toast"></div>
+
+<datalist id="dl_dept"></datalist>
+<datalist id="dl_emp"></datalist>
+<datalist id="dl_status"></datalist>
+<datalist id="dl_disp"></datalist>
+<datalist id="dl_loc"></datalist>
+<datalist id="dl_uom"></datalist>
+<datalist id="dl_brand"></datalist>
+<datalist id="dl_model"></datalist>
+<datalist id="dl_desig"></datalist>
+
+<div id="lbrModalBack" class="modalback no-print">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3 style="margin:0">Edit LBR Line</h3>
+      <button class="ghost smallbtn" id="btnLbrModalClose">Close</button>
+    </div>
+    <div class="small" id="lbrModalHint" style="margin:6px 0 10px 0"></div>
+    <input type="hidden" id="ml_id" />
+    <div class="row2">
+      <input id="ml_lbrno" placeholder="LBR #" />
+      <input id="ml_date" type="date" />
+    </div>
+    <div class="row2" style="margin-top:8px">
+      <input id="ml_barcode" placeholder="Barcode (optional)" />
+      <input id="ml_acc" placeholder="Accountable" list="dl_emp"/>
+    </div>
+    <input id="ml_desc" placeholder="Description" style="margin-top:8px;width:100%" />
+    <div class="row2" style="margin-top:8px">
+      <input id="ml_qty" type="number" step="0.01" placeholder="Qty" />
+      <input id="ml_uom" placeholder="UOM" list="dl_uom"/>
+    </div>
+    <div class="row2" style="margin-top:8px">
+      <input id="ml_amt" type="number" step="0.01" placeholder="Amount" />
+      <input id="ml_dept" placeholder="Department" list="dl_dept"/>
+    </div>
+    <input id="ml_remarks" placeholder="Remarks" style="margin-top:8px;width:100%" />
+    <div class="controls" style="margin-top:10px">
+      <button id="btnLbrModalSave">Save</button>
+      <button class="danger" id="btnLbrModalDelete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const { jsPDF } = window.jspdf;
+
+const DB_NAME = 'famms_god_mode';
+const DB_VER = 3;
+
+const state = {
+  db: null,
+  assets: [],
+  lbrs: [],
+  timeline: [],
+  currentBarcode: '',
+  currentAsset: null,
+  pendingLbrs: [],
+  currentProof: null,
+  lastPafDoc: null,
+  charts: { status: null, dept: null },
+  filters: { homeQ:'', dept:'ALL', emp:'ALL', status:'ALL', disp:'ALL', loc:'ALL', showArchived:false, rowLimit:500 },
+  lbrFilters: { q:'', lbr:'ALL', dept:'ALL', match:'ALL', flag:'ALL', rowLimit:500 },
+  paf: { employee:'', filter:'', selected:new Set() },
+  bulkSelection: new Set(),
+  selectedAssets: new Set(),
+  employeeControl: {},
+  employeeMeta: {},
+  auditMode: false,
+  virtual: { rowHeight:41 }
+};
+
+const $ = id => document.getElementById(id);
+const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const normalizeText = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+const parseNumberLike = (v, fallback = 0) => {
+  if (v === null || v === undefined || v === '') return fallback;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : fallback;
+  const cleaned = String(v).replace(/[^0-9.-]/g, '').replace(/(?!^)-/g, '');
+  const n = parseFloat(cleaned);
+  return Number.isFinite(n) ? n : fallback;
+};
+const fmtMoney = n => Number(n || 0).toLocaleString(undefined, { minimumFractionDigits:2, maximumFractionDigits:2 });
+const currentDateISO = () => new Date().toISOString().slice(0,10);
+const uid = () => Date.now() + Math.floor(Math.random()*1000000);
+
+function toast(msg, err=false){
+  const t = $('toast');
+  t.textContent = msg;
+  t.style.background = err ? '#dc2626' : '#0f172a';
+  t.classList.add('show');
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function debounce(fn, ms=220){
+  let t;
+  return (...args) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), ms);
+  };
+}
+function tokenScore(a, b){
+  const A = new Set(normalizeText(a).split(' ').filter(Boolean));
+  const B = new Set(normalizeText(b).split(' ').filter(Boolean));
+  if (!A.size || !B.size) return 0;
+  let common = 0;
+  for (const x of A) if (B.has(x)) common++;
+  return common / Math.max(A.size, B.size);
+}
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function uniq(arr){
+  return [...new Set(arr.filter(Boolean).map(x => String(x).trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+}
+
+async function openDB(){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('assets')){
+        const s = db.createObjectStore('assets', { keyPath:'barcode' });
+        s.createIndex('dept','dept');
+        s.createIndex('emp','emp');
+      }
+      if (!db.objectStoreNames.contains('lbrs')){
+        const s = db.createObjectStore('lbrs', { keyPath:'id', autoIncrement:true });
+        s.createIndex('lbrno','lbrno');
+        s.createIndex('barcode','barcode');
+      }
+      if (!db.objectStoreNames.contains('timeline')){
+        const s = db.createObjectStore('timeline', { keyPath:'id', autoIncrement:true });
+        s.createIndex('barcode','barcode');
+      }
+      if (!db.objectStoreNames.contains('meta')){
+        db.createObjectStore('meta', { keyPath:'key' });
+      }
+    };
+    req.onsuccess = e => { state.db = e.target.result; resolve(); };
+    req.onerror = () => reject(req.error);
+  });
+}
+function tx(store, mode='readonly'){ return state.db.transaction(store, mode).objectStore(store); }
+function idbGetAll(store){ return new Promise((res, rej) => { const r = tx(store).getAll(); r.onsuccess = () => res(r.result || []); r.onerror = () => rej(r.error); }); }
+function idbPut(store, item){ return new Promise((res, rej) => { const r = tx(store,'readwrite').put(item); r.onsuccess = () => res(item); r.onerror = () => rej(r.error); }); }
+function idbDel(store, key){ return new Promise((res, rej) => { const r = tx(store,'readwrite').delete(key); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); }
+function idbClear(store){ return new Promise((res, rej) => { const r = tx(store,'readwrite').clear(); r.onsuccess = () => res(); r.onerror = () => rej(r.error); }); }
+function idbBulkPut(store, items){
+  return new Promise((res, rej) => {
+    const st = tx(store,'readwrite');
+    let count = 0;
+    items.forEach(item => { st.put(item); count++; });
+    st.transaction.oncomplete = () => res(count);
+    st.transaction.onerror = () => rej(st.transaction.error);
+  });
+}
+function addTimeline(barcode, action, details){
+  state.timeline.unshift({ id:uid(), barcode:String(barcode || '').trim().toUpperCase(), date:new Date().toLocaleString(), action, details });
+}
+async function persistAll(){
+  await idbBulkPut('assets', state.assets);
+  await idbBulkPut('lbrs', state.lbrs);
+  await idbBulkPut('timeline', state.timeline);
+  autoBackup();
+  refreshDatalists();
+}
+function autoBackup(){
+  try{
+    const slim = {
+      assets: state.assets.map(a => ({...a, photo: a.photo ? '[PHOTO]' : ''})),
+      lbrs: state.lbrs.map(l => ({...l, proofData: l.proofData ? '[FILE]' : ''})),
+      timeline: state.timeline,
+      employeeControl: state.employeeControl,
+      savedAt: new Date().toISOString()
+    };
+    localStorage.setItem('famms_backup_auto', JSON.stringify(slim));
+  }catch(e){}
+}
+function saveAsset() {
+  const barcode = $('e_barcode').value.trim().toUpperCase();
+  if (!barcode) {
+    toast('Barcode is required', true);
+    return;
+  }
+  
+  const asset = {
+    barcode,
+    assetNo: $('e_assetno').value,
+    po: $('e_po').value,
+    serial: $('e_serial').value,
+    desc: $('e_desc').value,
+    brand: $('e_brand').value,
+    model: $('e_model').value,
+    qty: parseNumberLike($('e_uqty').value, 1),
+    uom: $('e_uom').value || 'PCS',
+    unitPrice: parseNumberLike($('e_unit').value, 0),
+    totalAmount: parseNumberLike($('e_total').value, 0),
+    dept: $('e_dept').value,
+    emp: $('e_emp').value,
+    loc: $('e_loc').value,
+    desig: $('e_desig').value,
+    status: $('e_status').value,
+    disp: $('e_disp').value,
+    remarks: $('e_remarks').value,
+    updatedAt: new Date().toISOString()
+  };
+  
+  // check existing
+  const index = state.assets.findIndex(a => a.barcode === barcode);
+  
+  if (index >= 0) {
+    state.assets[index] = normalizeAsset(asset);
+    addTimeline(barcode, 'UPDATED', 'Manual update');
+  } else {
+    state.assets.push(normalizeAsset(asset));
+    addTimeline(barcode, 'CREATED', 'Manual entry');
+  }
+  
+  persistAll().then(() => {
+    renderAssets();
+    renderSummary();
+    toast('Asset saved');
+  });
+}
+function normalizeAsset(a){
+  const out = {
+    archived:false,
+    isManualEdit:false,
+    createdAt:new Date().toISOString(),
+    updatedAt:new Date().toISOString(),
+    photo:'',
+    ...a
+  };
+  out.barcode = String(out.barcode || '').trim().toUpperCase();
+  out.assetNo = String(out.assetNo || '').trim();
+  out.po = String(out.po || '').trim();
+  out.serial = String(out.serial || '').trim();
+  out.desc = String(out.desc || '').trim();
+  out.brand = String(out.brand || '').trim();
+  out.model = String(out.model || '').trim();
+  out.qty = parseNumberLike(out.qty, 1);
+  out.uom = String(out.uom || 'PCS').trim();
+  out.unitPrice = parseNumberLike(out.unitPrice, 0);
+  out.dept = String(out.dept || '').trim();
+  out.emp = String(out.emp || '').trim();
+  out.loc = String(out.loc || '').trim();
+  out.desig = String(out.desig || '').trim();
+  out.status = String(out.status || 'WORKING').trim();
+  out.disp = String(out.disp || '').trim();
+  out.remarks = String(out.remarks || '').trim();
+  const rawTotalAmount = out.totalAmount;
+  out.totalAmount = rawTotalAmount === '' || rawTotalAmount === null || rawTotalAmount === undefined
+    ? parseNumberLike(out.qty, 1) * parseNumberLike(out.unitPrice, 0)
+    : parseNumberLike(rawTotalAmount, parseNumberLike(out.qty, 1) * parseNumberLike(out.unitPrice, 0));
+  out.archived = !!out.archived;
+  out.isManualEdit = !!out.isManualEdit;
+  out.auditChecked = !!out.auditChecked;
+  out.auditCheckedBy = String(out.auditCheckedBy || '').trim();
+  out.auditCheckedAt = String(out.auditCheckedAt || '').trim();
+  out.clearanceStatus = String(out.clearanceStatus || '').trim();
+  return out;
+}
+function normalizeLbr(l){
+  const out = {
+    id:l.id,
+    lbrno:String(l.lbrno || '').trim().toUpperCase(),
+    date:String(l.date || '').trim(),
+    barcode:String(l.barcode || '').trim().toUpperCase(),
+    acc:String(l.acc || '').trim(),
+    desc:String(l.desc || '').trim(),
+    qty:Number(l.qty || 1),
+    uom:String(l.uom || 'PCS').trim(),
+    amt:Number(l.amt || 0),
+    dept:String(l.dept || '').trim(),
+    remarks:String(l.remarks || '').trim(),
+    proofName:l.proofName || '',
+    proofType:l.proofType || '',
+    proofSize:l.proofSize || 0,
+    proofData:l.proofData || '',
+    importedBy:l.importedBy || '',
+    importedAt:l.importedAt || new Date().toISOString(),
+    matchType:l.matchType || '',
+    flag:l.flag || '',
+    matchBarcode:l.matchBarcode || '',
+    matchScore:Number(l.matchScore || 0)
+  };
+  return out;
+}
+function normalizeAll(){
+  state.assets = state.assets.map(normalizeAsset);
+  state.lbrs = state.lbrs.map(normalizeLbr);
+  state.timeline = state.timeline.map(t => ({ id:t.id || uid(), barcode:String(t.barcode || '').trim().toUpperCase(), date:t.date || new Date().toLocaleString(), action:t.action || '', details:t.details || '' }));
+}
+
+function loadEmployeeControl(){
+  try{
+    state.employeeControl = JSON.parse(localStorage.getItem('famms_employee_control') || '{}') || {};
+  }catch(e){
+    state.employeeControl = {};
+  }
+}
+function saveEmployeeControl(){
+  try{
+    localStorage.setItem('famms_employee_control', JSON.stringify(state.employeeControl || {}));
+  }catch(e){}
+}
+function getEmployees(){
+  return uniq(state.assets.map(a => a.emp));
+}
+function getEmployeeAssets(emp){
+  const key = normalizeText(emp);
+  return state.assets.filter(a => normalizeText(a.emp) === key);
+}
+function calcEmployeeClearance(emp){
+  const key = normalizeText(emp);
+  const ctrl = state.employeeControl[key] || {};
+  const status = String(ctrl.status || 'ACTIVE').toUpperCase();
+  const override = String(ctrl.override || '').toUpperCase();
+
+  if (override === 'CLEARED' || override === 'UNCLEARED'){
+    return { status: override, reason: `ADMIN OVERRIDE: ${override}`, employeeStatus: status, assets: getEmployeeAssets(emp) };
+  }
+
+  const assets = getEmployeeAssets(emp);
+  if (status !== 'RESIGNED'){
+    return { status:'UNCLEARED', reason:'Employee status is not RESIGNED', employeeStatus: status, assets };
+  }
+
+  const pendingWords = ['PENDING', 'FOR FOLLOW UP', 'NOT YET SETTLED'];
+  const unresolvedAssets = assets.filter(a => {
+    const lbrs = state.lbrs.filter(l => normalizeText(l.barcode) === normalizeText(a.barcode) || normalizeText(l.acc) === key);
+    if (!lbrs.length) return true;
+    return lbrs.some(l => pendingWords.some(w => normalizeText(l.remarks).includes(normalizeText(w))) || !/OK|SETTLED|CLEARED/i.test(String(l.remarks || '')));
+  });
+
+  if (unresolvedAssets.length){
+    return { status:'UNCLEARED', reason:`${unresolvedAssets.length} asset(s) still unresolved`, employeeStatus: status, assets };
+  }
+  return { status:'CLEARED', reason:'All accounted assets resolved', employeeStatus: status, assets };
+}
+function getDeptAuditSummary(){
+  const map = new Map();
+  state.assets.forEach(a => {
+    const k = a.dept || 'UNASSIGNED';
+    if (!map.has(k)) map.set(k, { dept:k, total:0, counted:0 });
+    const row = map.get(k);
+    row.total++;
+    if (a.auditChecked) row.counted++;
+  });
+  return [...map.values()].sort((a,b)=>a.dept.localeCompare(b.dept));
+}
+function getEmployeeAuditSummary(){
+  return getEmployees().map(emp => {
+    const assets = getEmployeeAssets(emp);
+    const counted = assets.filter(a => a.auditChecked).length;
+    const clearance = calcEmployeeClearance(emp);
+    const ctrl = state.employeeControl[normalizeText(emp)] || {};
+    return {
+      emp,
+      status: ctrl.status || 'ACTIVE',
+      override: ctrl.override || '',
+      total: assets.length,
+      counted,
+      missing: assets.length - counted,
+      clearance: clearance.status,
+      pct: assets.length ? Math.round((counted / assets.length) * 100) : 0
+    };
+  }).sort((a,b)=>a.emp.localeCompare(b.emp));
+}
+
+function setView(id){
+  document.querySelectorAll('section[id^="view"]').forEach(s => s.classList.add('hidden'));
+  $(id).classList.remove('hidden');
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  const map = { viewHome:'navHome', viewEntry:'navEntry', viewAsset:'navAsset', viewPaf:'navPaf', viewLbr:'navLbr' };
+  const nav = $(map[id]);
+  if (nav) nav.classList.add('active');
+}
+
+
+
+function buildLists(){
+  const fill = (id, values) => {
+    const el = $(id);
+    if (!el) return;
+    el.innerHTML = values.map(v => `<option value="${escapeHtml(v)}"></option>`).join('');
+  };
+  const depts = uniq(state.assets.map(a => a.dept));
+  const emps = uniq(state.assets.map(a => a.emp));
+  const status = uniq(state.assets.map(a => a.status));
+  const disp = uniq(state.assets.map(a => a.disp));
+  const loc = uniq(state.assets.map(a => a.loc));
+  const uom = uniq(state.assets.map(a => a.uom));
+  const brand = uniq(state.assets.map(a => a.brand));
+  const model = uniq(state.assets.map(a => a.model));
+  const desig = uniq(state.assets.map(a => a.desig));
+  fill('dl_dept', depts); fill('dl_emp', emps); fill('dl_status', status); fill('dl_disp', disp);
+  fill('dl_loc', loc); fill('dl_uom', uom); fill('dl_brand', brand); fill('dl_model', model); fill('dl_desig', desig);
+
+  const setOptions = (id, values, allText='ALL') => {
+    const el = $(id);
+    if (!el) return;
+    const current = el.value || 'ALL';
+    el.innerHTML = `<option value="ALL">${allText}</option>` + values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+    if ([...el.options].some(o => o.value === current)) el.value = current;
+  };
+  setOptions('dept', depts, 'ALL DEPARTMENTS'); 
+  setOptions('emp', emps, 'ALL EMPLOYEES'); 
+  setOptions('status', status, 'ALL STATUS'); 
+  setOptions('disp', disp, 'ALL DISPOSITIONS'); 
+  setOptions('loc', loc, 'ALL LOCATIONS');
+  setOptions('l_lbr', uniq(state.lbrs.map(l => l.lbrno)));
+  setOptions('l_dept', depts);
+  setOptions('p_emp', emps, 'Select Employee');
+}
+
+function refreshDatalists(){ buildLists(); }
+
+function renderSummary(){
+  $('s_total').textContent = state.assets.length;
+  $('s_value').textContent = fmtMoney(state.assets.reduce((s,a)=>s + Number(a.totalAmount || 0), 0));
+  const byStatus = {};
+  const byDept = {};
+  state.assets.forEach(a => {
+    byStatus[a.status || 'UNKNOWN'] = (byStatus[a.status || 'UNKNOWN'] || 0) + 1;
+    byDept[a.dept || 'UNASSIGNED'] = (byDept[a.dept || 'UNASSIGNED'] || 0) + 1;
+  });
+  const topStatus = Object.entries(byStatus).sort((a,b)=>b[1]-a[1])[0];
+  const topDept = Object.entries(byDept).sort((a,b)=>b[1]-a[1])[0];
+  $('s_status').textContent = topStatus ? topStatus[0] : '-';
+  $('s_dept').textContent = topDept ? topDept[0] : '-';
+  $('s_lbr').textContent = state.lbrs.length;
+
+  const audited = state.assets.filter(a => a.auditChecked).length;
+  $('s_audit').textContent = audited;
+  $('s_auditPct').textContent = `${state.assets.length ? Math.round((audited / state.assets.length) * 100) : 0}%`;
+
+  const emps = getEmployees();
+  const cleared = emps.filter(emp => calcEmployeeClearance(emp).status === 'CLEARED').length;
+  $('s_cleared').textContent = cleared;
+  $('s_uncleared').textContent = emps.length - cleared;
+}
+
+function getFilteredAssets(){
+  const f = state.filters;
+  const q = normalizeText(f.homeQ);
+  const arr = state.assets.filter(a => {
+    if (!f.showArchived && a.archived) return false;
+    if (f.dept !== 'ALL' && (a.dept || '') !== f.dept) return false;
+    if (f.emp !== 'ALL' && (a.emp || '') !== f.emp) return false;
+    if (f.status !== 'ALL' && (a.status || '') !== f.status) return false;
+    if (f.disp !== 'ALL' && (a.disp || '') !== f.disp) return false;
+    if (f.loc !== 'ALL' && (a.loc || '') !== f.loc) return false;
+    if (q){
+      const hay = normalizeText([a.barcode,a.assetNo,a.po,a.desc,a.serial,a.brand,a.model,a.dept,a.emp,a.loc].join(' '));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  arr.sort((a,b)=>String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  return arr;
+}
+
+function getFilteredLbrs(){
+  const f = state.lbrFilters;
+  const q = normalizeText(f.q);
+  let arr = state.lbrs.filter(l => {
+    if (f.lbr !== 'ALL' && l.lbrno !== f.lbr) return false;
+    if (f.dept !== 'ALL' && (l.dept || '') !== f.dept) return false;
+    if (f.match !== 'ALL' && !((f.match === 'MATCHED' && l.matchType !== 'UNMATCHED') || (f.match === 'UNMATCHED' && l.matchType === 'UNMATCHED'))) return false;
+    if (f.flag !== 'ALL' && !((f.flag === 'FLAGGED' && l.flag === 'DEEP') || (f.flag === 'OK' && l.flag !== 'DEEP'))) return false;
+    if (q){
+      const hay = normalizeText([l.lbrno,l.barcode,l.acc,l.desc,l.dept,l.remarks].join(' '));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  arr.sort((a,b)=>String(b.importedAt || b.date || '').localeCompare(String(a.importedAt || a.date || '')));
+  return arr;
+}
+
+function renderAssets() {
+  requestAnimationFrame(() => {
+  const wrap = $('homeTableWrap');
+  const tbody = $('tbl').querySelector('tbody');
+  const data = getFilteredAssets();
+  const limit = Number(state.filters.rowLimit || 0);
+  const rowH = state.virtual.rowHeight;
+  const total = data.length;
+  const showVirtual = limit > 0;
+  const start = showVirtual ? Math.max(0, Math.floor((wrap.scrollTop || 0) / rowH) - 4) : 0;
+  const visible = showVirtual ? Math.min(total, Math.ceil((wrap.clientHeight || 800) / rowH) + 8) : total;
+  const end = showVirtual ? Math.min(total, start + visible) : total;
+  const slice = showVirtual ? data.slice(start, end) : data;
+
+  tbody.innerHTML = '';
+  if (showVirtual && start > 0){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="21" style="height:${start * rowH}px;padding:0;border:none;background:#fff"></td>`;
+    tbody.appendChild(tr);
+  }
+
+slice.forEach(a => {
+    const lbrCount = state.lbrs.filter(l => l.barcode && l.barcode === a.barcode).length;
+    const tr = document.createElement('tr');
+    if (a.archived) tr.classList.add('archived');
+    if (lbrCount > 0) tr.classList.add('lbrmatch');
+    
+    // HIGHLIGHT KAPAG NA-AUDIT NA (LIGHT GREEN)
+    if (a.auditChecked) tr.classList.add('audited-row');
+    
+    // KUNIN ANG EMPLOYEE STATUS AT KULAY NG BADGE
+    const empStatus = (state.employeeMeta[a.emp]?.status || 'ACTIVE').toUpperCase();
+    const badgeClass = empStatus === 'RESIGNED' ? 'badge-resigned' : 'badge-active';
+    tr.innerHTML = `
+      <td>
+        <input type="checkbox" class="auditChk" data-bc="${escapeHtml(a.barcode)}" ${a.auditChecked ? 'checked' : ''} />
+      </td>
+      <td>${escapeHtml(a.barcode)}</td>
+      <td>${escapeHtml(a.assetNo)}</td>
+      <td>${escapeHtml(a.po)}</td>
+      <td class="left">${escapeHtml(a.desc)}</td>
+      <td>${escapeHtml(a.brand)}</td>
+      <td>${escapeHtml(a.model)}</td>
+      <td>${escapeHtml(a.qty)}</td>
+      <td>${escapeHtml(a.uom)}</td>
+      <td>${fmtMoney(a.unitPrice)}</td>
+      <td>${fmtMoney(a.totalAmount)}</td>
+      <td>${escapeHtml(a.dept)}</td>
+      <td>${escapeHtml(a.emp)}</td>
+      
+      <!-- BAGONG EMP STATUS -->
+      <td><span class="badge ${badgeClass}">${escapeHtml(empStatus)}</span></td>
+      
+      <td>${escapeHtml(calcEmployeeClearance(a.emp).status || a.clearanceStatus || '')}</td>
+      <td>${escapeHtml(a.loc)}</td>
+      <td>${escapeHtml(a.status)}</td>
+      <td>${escapeHtml(a.disp)}</td>
+      <td>${escapeHtml(a.serial)}</td>
+      <td>${lbrCount ? '<span class="badge flag">LBR</span>' : ''}</td>
+      <td>${escapeHtml(a.updatedAt || '')}</td>
+      <td>
+        <button class="smallbtn ghost" data-act="view">View</button>
+        <button class="smallbtn ghost" data-act="edit">Edit</button>
+      </td>
+    `;
+    const cb = tr.querySelector('.auditChk');
+    cb.addEventListener('change', () => toggleAuditCheck(a.barcode, cb.checked));
+    tr.addEventListener('click', e => {
+      // Wag mag-react kung checkbox ang pinindot
+      if (e.target && e.target.classList.contains('auditChk')) return;
+      
+      const act = e.target?.dataset?.act;
+      
+      // Magre-react LANG kapag mismong Edit o View button ang pinindot
+      if (act === 'edit') {
+        loadIntoDataEntry(a.barcode);
+        setView('viewEntry');
+      } else if (act === 'view') {
+        openAsset(a.barcode);
+      }
+    });
+    // P.S. Tinanggal na din natin ang double-click para totally hindi sensitive ang row.
+    tbody.appendChild(tr);
+  });
+
+  if (showVirtual && end < total){
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="21" style="height:${Math.max(0,(total-end)*rowH)}px;padding:0;border:none;background:#fff"></td>`;
+    tbody.appendChild(tr);
+  }
+  // --- MINI AUDIT SUMMARY GENERATOR ---
+  const auditContainer = $('miniAuditSummary');
+  if (auditContainer) {
+    
+    auditContainer.style.display = 'block';
+    auditContainer.style.overflowX = 'hidden';
+    
+    window._openAuditDepts = window._openAuditDepts || {};
+    
+    const deptMap = {};
+    state.assets.forEach(a => {
+      if (a.archived) return; 
+      
+      const rawDept = a.dept || 'UNASSIGNED';
+      const rawEmp = a.emp || 'UNASSIGNED';
+      const d = rawDept.toString().trim().toUpperCase();
+      const e = rawEmp.toString().trim().toUpperCase();
+      
+      if (!deptMap[d]) deptMap[d] = { total: 0, counted: 0, emps: {} };
+      if (!deptMap[d].emps[e]) deptMap[d].emps[e] = { total: 0, counted: 0 };
+      
+      deptMap[d].total++;
+      deptMap[d].emps[e].total++;
+      
+      if (a.auditChecked) {
+        deptMap[d].counted++;
+        deptMap[d].emps[e].counted++;
+      }
+    });
+
+    let html = `<div class="small" style="color: var(--muted); font-weight: 900; margin-bottom: 12px;">📊 AUDIT TRACKER:</div>`;
+    
+    // BINAGO: GINAWANG 4 COLUMNS GRID NA MAY ALIGN-ITEMS START
+    html += `<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: start;">`;
+
+    const deptColors = [
+      { bg: '#eff6ff', color: '#1d4ed8', border: '#bfdbfe', headerBg: '#dbeafe' },
+      { bg: '#fdf4ff', color: '#a21caf', border: '#f5d0fe', headerBg: '#fae8ff' },
+      { bg: '#fff7ed', color: '#c2410c', border: '#fed7aa', headerBg: '#ffedd5' },
+      { bg: '#f0fdfa', color: '#0f766e', border: '#ccfbf1', headerBg: '#ccfbf1' },
+      { bg: '#fef2f2', color: '#b91c1c', border: '#fecaca', headerBg: '#fee2e2' },
+      { bg: '#f5f3ff', color: '#6d28d9', border: '#ddd6fe', headerBg: '#ede9fe' },
+      { bg: '#ecfdf5', color: '#15803d', border: '#a7f3d0', headerBg: '#d1fae5' },
+      { bg: '#fffbeb', color: '#b45309', border: '#fde68a', headerBg: '#fef3c7' }
+    ];
+
+    const sortedDepts = Object.keys(deptMap).sort((a, b) => a.localeCompare(b));
+
+    let idx = 0;
+    sortedDepts.forEach(deptName => {
+      const deptInfo = deptMap[deptName];
+      if (deptInfo.total === 0) return; 
+      
+      const isDeptComplete = deptInfo.counted === deptInfo.total;
+      const theme = deptColors[idx % deptColors.length];
+      idx++;
+      
+      const checkIcon = isDeptComplete ? ' <span style="font-size:12px">✅</span>' : '';
+      const isOpen = window._openAuditDepts[deptName] === true;
+      const displayStyle = isOpen ? 'flex' : 'none';
+      const toggleIcon = isOpen ? '▲' : '▼';
+      const safeDeptName = deptName.replace(/'/g, "\\'"); 
+      
+      html += `
+        <div style="border: 1px solid ${theme.border}; border-radius: 8px; overflow: hidden; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+          
+          <div onclick="
+              window._openAuditDepts['${safeDeptName}'] = !window._openAuditDepts['${safeDeptName}']; 
+              const b = this.nextElementSibling; 
+              const i = this.querySelector('.ti'); 
+              if(window._openAuditDepts['${safeDeptName}']){ b.style.display='flex'; i.textContent='▲'; } 
+              else { b.style.display='none'; i.textContent='▼'; }
+            " 
+            style="cursor: pointer; background: ${theme.headerBg}; color: ${theme.color}; padding: 8px 10px; font-size: 12px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; transition: opacity 0.2s;"
+            onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'" title="${escapeHtml(deptName)}">
+            
+            <div style="display: flex; align-items: center; gap: 6px; overflow: hidden;">
+              <span class="ti" style="font-size: 10px; opacity: 0.7; flex-shrink: 0;">${toggleIcon}</span>
+              <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">🏢 ${escapeHtml(deptName)}${checkIcon}</span>
+            </div>
+            
+            <span style="background: #ffffff; color: ${theme.color}; padding: 2px 6px; border-radius: 999px; border: 1px solid ${theme.border}; font-size: 11px; flex-shrink: 0; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">${deptInfo.counted} / ${deptInfo.total}</span>
+          </div>
+          
+          <div style="display: ${displayStyle}; flex-wrap: wrap; gap: 6px; padding: 10px; background: #fafaf9; border-top: 1px dashed ${theme.border};">
+      `;
+      
+      const sortedEmps = Object.keys(deptInfo.emps).sort((a, b) => a.localeCompare(b));
+
+      sortedEmps.forEach(empName => {
+        const empInfo = deptInfo.emps[empName];
+        if (empInfo.total === 0) return;
+        const isEmpComplete = empInfo.counted === empInfo.total;
+        
+        const empBg = isEmpComplete ? '#dcfce7' : '#ffffff';
+        const empColor = isEmpComplete ? '#16a34a' : '#475569';
+        const empBorder = isEmpComplete ? '#bbf7d0' : '#e2e8f0';
+
+        html += `
+            <div style="background: ${empBg}; color: ${empColor}; border: 1px solid ${empBorder}; padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; display: flex; align-items: center; gap: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);" title="${escapeHtml(empName)}">
+              <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100px;">${escapeHtml(empName)}</span>
+              <span style="background: rgba(255,255,255,0.9); padding: 1px 5px; border-radius: 999px; font-size: 9px; border: 1px solid ${empBorder};">${empInfo.counted}/${empInfo.total}</span>
+            </div>
+        `;
+      });
+      
+      html += `
+          </div>
+        </div>
+      `;
+    });
+    
+    html += `</div>`; 
+    auditContainer.innerHTML = html;
+  }
+  // ------------------------------------
+
+
+
+
+
+  });
+  }
+function renderTimeline(barcode){
+  const ul = $('timeline');
+  ul.innerHTML = '';
+  state.timeline.filter(t => t.barcode === barcode).slice(0,100).forEach(t => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <div class="trow">
+        <div class="taction">${escapeHtml(t.action)}</div>
+        <div class="tmeta">${escapeHtml(t.date)}</div>
+      </div>
+      <div class="details">${escapeHtml(t.details || '')}</div>
+    `;
+    ul.appendChild(li);
+  });
+}
+
+function renderAssetDetail(asset){
+  const kv = $('assetKV');
+  kv.innerHTML = '';
+  const rows = [
+    ['Barcode', asset.barcode], ['Asset No', asset.assetNo], ['PO No', asset.po],
+    ['Description', asset.desc], ['Brand', asset.brand], ['Model', asset.model],
+    ['Serial', asset.serial], ['Qty', asset.qty], ['UOM', asset.uom],
+    ['Unit Price', fmtMoney(asset.unitPrice)], ['Total Amount', fmtMoney(asset.totalAmount)],
+    ['Department', asset.dept], ['Employee', asset.emp], ['Location', asset.loc],
+    ['Designation', asset.desig], ['Status', asset.status], ['Disposition', asset.disp],
+    ['Remarks', asset.remarks], ['Updated', asset.updatedAt]
+  ];
+  rows.forEach(([k,v]) => {
+    const kk = document.createElement('div'); kk.className = 'kk'; kk.textContent = k;
+    const vv = document.createElement('div'); vv.className = 'vv'; vv.textContent = v || '-';
+    kv.appendChild(kk); kv.appendChild(vv);
+  });
+  if (asset.photo){
+    $('assetPhotoWrap').style.display = 'block';
+    $('assetPhoto').src = asset.photo;
+  }else{
+    $('assetPhotoWrap').style.display = 'none';
+    $('assetPhoto').src = '';
+  }
+}
+
+function toggleAuditCheck(barcode, checked){
+  const bc = String(barcode || '').trim().toUpperCase();
+  const idx = state.assets.findIndex(a => a.barcode === bc);
+  if (idx < 0) return;
+  const a = state.assets[idx];
+  a.auditChecked = checked;
+  a.auditCheckedBy = checked ? ($('auditBy')?.value || 'AUDITOR') : '';
+  a.auditCheckedAt = checked ? new Date().toISOString() : '';
+  state.assets[idx] = normalizeAsset(a);
+  if (checked) state.bulkSelection.add(bc);
+  else state.bulkSelection.delete(bc);
+  addTimeline(bc, checked ? 'AUDIT CHECKED' : 'AUDIT UNCHECKED', checked ? `Checked by: ${a.auditCheckedBy}` : 'Unchecked');
+  persistAll().then(() => {
+  renderAssets();
+  renderSummary();
+});
+}
+
+function renderGovernancePanel(){
+  const panel = $('govPanel');
+  if (!panel) return;
+  const employees = getEmployees();
+  const empRows = getEmployeeAuditSummary();
+  const deptRows = getDeptAuditSummary();
+  const bulkCount = state.bulkSelection.size;
+  panel.innerHTML = `
+    <div class="controls spread">
+      <div class="controls">
+        <span class="pill">${bulkCount} selected</span>
+        <label class="small" style="display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:12px;background:#fff">
+          <input type="checkbox" id="adminMode" ${$('adminMode')?.checked ? 'checked' : ''} /> ADMIN OVERRIDE
+        </label>
+        <input id="auditBy" placeholder="Checked by" style="min-width:220px" value="${escapeHtml(state.employeeControl.__auditBy || '')}" />
+        <select id="empStatusName" style="min-width:220px">
+          <option value="">Employee status update</option>
+          ${employees.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('')}
+        </select>
+        <select id="empStatusValue">
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="RESIGNED">RESIGNED</option>
+        </select>
+        <select id="empOverrideValue">
+          <option value="">NO OVERRIDE</option>
+          <option value="CLEARED">CLEARED</option>
+          <option value="UNCLEARED">UNCLEARED</option>
+        </select>
+        <button class="ghost" id="btnSaveEmpStatus">Save Status</button>
+        <button class="ghost" id="btnClearSelection">Clear Selection</button>
+        <button class="ghost" id="btnRecalcClearance">Recalculate Clearance</button>
+        <button class="ghost" id="btnMasterfile">Export Masterfile</button>
+      </div>
+    </div>
+    <div class="row2" style="margin-top:10px">
+      <div class="card" style="padding:12px">
+        <div class="k" style="margin-bottom:8px">CLEARANCE BY EMPLOYEE</div>
+        <div class="table-wrap" style="max-height:260px">
+          <table style="min-width:1000px">
+            <thead>
+              <tr>
+                <th>Employee</th><th>Status</th><th>Override</th><th>Total Assets</th><th>Counted</th><th>Uncounted</th><th>Clearance</th><th>%</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${empRows.map(r => `
+                <tr>
+                  <td class="left">${escapeHtml(r.emp)}</td>
+                  <td>${escapeHtml(r.status)}</td>
+                  <td>${escapeHtml(r.override || '-')}</td>
+                  <td>${r.total}</td>
+                  <td>${r.counted}</td>
+                  <td>${r.missing}</td>
+                  <td><span class="badge ${r.clearance === 'CLEARED' ? 'lbr' : 'unmatched'}">${escapeHtml(r.clearance)}</span></td>
+                  <td>${r.pct}%</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" style="padding:12px">
+        <div class="k" style="margin-bottom:8px">AUDIT BY DEPARTMENT</div>
+        <div class="table-wrap" style="max-height:260px">
+          <table style="min-width:700px">
+            <thead>
+              <tr><th>Department</th><th>Total</th><th>Counted</th><th>Uncounted</th><th>%</th></tr>
+            </thead>
+            <tbody>
+              ${deptRows.map(r => `
+                <tr>
+                  <td class="left">${escapeHtml(r.dept)}</td>
+                  <td>${r.total}</td>
+                  <td>${r.counted}</td>
+                  <td>${r.total - r.counted}</td>
+                  <td>${r.total ? Math.round((r.counted / r.total) * 100) : 0}%</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:12px;margin-top:10px">
+      <div class="k" style="margin-bottom:8px">BULK TRANSFER</div>
+      <div class="controls">
+        <select id="bulkReason">
+          <option value="RESIGNED_REPLACEMENT">RESIGNED_REPLACEMENT</option>
+          <option value="DEPARTMENT_TRANSFER">DEPARTMENT_TRANSFER</option>
+          <option value="PROMOTION">PROMOTION</option>
+        </select>
+        <input id="bulkToEmp" placeholder="To Employee" list="dl_emp" style="min-width:210px" />
+        <input id="bulkToDept" placeholder="To Department" list="dl_dept" style="min-width:210px" />
+        <input id="bulkToLoc" placeholder="To Location" list="dl_loc" style="min-width:210px" />
+        <input id="bulkToDesig" placeholder="To Designation" list="dl_desig" style="min-width:210px" />
+        <input id="bulkRef" placeholder="Reference No" style="min-width:180px" />
+        <input id="bulkDate" type="date" />
+        <button id="btnBulkTransfer">Transfer Selected</button>
+      </div>
+      <div class="small" style="margin-top:6px">Checked audit rows are also the selected assets for bulk transfer.</div>
+    </div>
+  `;
+}
+function saveEmployeeStatusFromPanel(){
+  const name = $('empStatusName')?.value || '';
+  if (!name) return toast('Select employee', true);
+  const key = normalizeText(name);
+  if (!state.employeeControl[key]) state.employeeControl[key] = {};
+  state.employeeControl[key].status = $('empStatusValue').value || 'ACTIVE';
+  if ($('adminMode')?.checked){
+    state.employeeControl[key].override = $('empOverrideValue').value || '';
+  }
+  state.employeeControl.__auditBy = $('auditBy')?.value || '';
+  saveEmployeeControl();
+  renderAll();
+  toast('Employee status saved');
+}
+function clearSelection(){
+  state.bulkSelection.clear();
+  state.assets = state.assets.map(a => ({ ...a, auditChecked:false, auditCheckedBy:'', auditCheckedAt:'' }));
+  persistAll().then(() => renderAll());
+}
+function bulkTransferSelected(){
+  const selected = [...state.bulkSelection];
+  if (!selected.length) return toast('No selected assets', true);
+  const reason = $('bulkReason').value || 'DEPARTMENT_TRANSFER';
+  const ref = $('bulkRef').value || '-';
+  const date = $('bulkDate').value || currentDateISO();
+  const toEmp = $('bulkToEmp').value || '';
+  const toDept = $('bulkToDept').value || '';
+  const toLoc = $('bulkToLoc').value || '';
+  const toDesig = $('bulkToDesig').value || '';
+  const operator = $('auditBy')?.value || 'ADMIN';
+  const items = state.assets.filter(a => selected.includes(a.barcode));
+
+  items.forEach(a => {
+    const old = { emp:a.emp, dept:a.dept, loc:a.loc, desig:a.desig };
+    if (reason === 'RESIGNED_REPLACEMENT'){
+      if (toEmp) a.emp = toEmp;
+      if (toDept) a.dept = toDept;
+      if (toLoc) a.loc = toLoc;
+      if (toDesig) a.desig = toDesig;
+    }else if (reason === 'PROMOTION'){
+      if (toEmp) a.emp = toEmp;
+      if (toDesig) a.desig = toDesig;
+      if (toDept) a.dept = toDept;
+      if (toLoc) a.loc = toLoc;
+    }else{
+      if (toDept) a.dept = toDept;
+      if (toLoc) a.loc = toLoc;
+      if (toEmp) a.emp = toEmp;
+      if (toDesig) a.desig = toDesig;
+    }
+    a.updatedAt = new Date().toISOString();
+    a.isManualEdit = true;
+    a.clearanceStatus = calcEmployeeClearance(a.emp).status;
+    addTimeline(a.barcode, `BULK TRANSFER ${reason}`, `Reason: ${reason}
+Reference: ${ref}
+Date: ${date}
+Operator: ${operator}
+From: ${old.emp || '-'} / ${old.dept || '-'} / ${old.loc || '-'} / ${old.desig || '-'}
+To: ${a.emp || '-'} / ${a.dept || '-'} / ${a.loc || '-'} / ${a.desig || '-'}`);
+    const idx = state.assets.findIndex(x => x.barcode === a.barcode);
+    if (idx >= 0) state.assets[idx] = normalizeAsset(a);
+  });
+  state.bulkSelection.clear();
+  persistAll().then(() => renderAll());
+  toast(`Transferred ${items.length} asset(s)`);
+}
+function exportMasterfile(){
+  const wb = XLSX.utils.book_new();
+  const company = 'SM Prime Holdings Inc.';
+  const title = 'FAMMS ASSET MASTERFILE';
+  const generated = new Date().toLocaleString();
+  const groups = new Map();
+  state.assets.forEach(a => {
+    const dept = a.dept || 'UNASSIGNED';
+    if (!groups.has(dept)) groups.set(dept, []);
+    groups.get(dept).push(a);
+  });
+
+  [...groups.keys()].sort((a,b)=>a.localeCompare(b)).forEach(dept => {
+    const rows = [...groups.get(dept)].sort((a,b) => {
+      const e = String(a.emp || '').localeCompare(String(b.emp || ''));
+      return e || String(a.barcode || '').localeCompare(String(b.barcode || ''));
+    });
+
+    const aoa = [
+      [company],
+      [title],
+      [dept],
+      [`Generated: ${generated}`],
+      [],
+      ['Barcode','Asset No','PO No','Description','Brand','Model','Qty','UOM','Unit Price','Total Amount','Employee','Location','Status','Disposition','Serial','Clearance','Audit Checked','Checked By','Checked At']
+    ];
+
+    rows.forEach(a => aoa.push([
+      String(a.barcode || ''),
+      String(a.assetNo || ''),
+      String(a.po || ''),
+      String(a.desc || ''),
+      String(a.brand || ''),
+      String(a.model || ''),
+      Number(a.qty || 0),
+      String(a.uom || ''),
+      Number(a.unitPrice || 0),
+      Number(a.totalAmount || 0),
+      String(a.emp || ''),
+      String(a.loc || ''),
+      String(a.status || ''),
+      String(a.disp || ''),
+      String(a.serial || ''),
+      calcEmployeeClearance(a.emp).status,
+      a.auditChecked ? 'YES' : 'NO',
+      String(a.auditCheckedBy || ''),
+      String(a.auditCheckedAt || '')
+    ]));
+
+    aoa.push([]);
+    aoa.push(['TOTAL ASSET COUNT', rows.length]);
+    aoa.push(['TOTAL ASSET AMOUNT', rows.reduce((s,a)=>s + Number(a.totalAmount || 0), 0)]);
+
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!merges'] = [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 18 } },
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 18 } },
+      { s: { r: 2, c: 0 }, e: { r: 2, c: 18 } },
+      { s: { r: 3, c: 0 }, e: { r: 3, c: 18 } }
+    ];
+    ws['!freeze'] = { xSplit: 0, ySplit: 6, topLeftCell: 'A7', activePane: 'bottomLeft', state: 'frozen' };
+    ws['!autofilter'] = { ref: `A6:S${rows.length + 5}` };
+    ws['!cols'] = [
+      { wch: 18 },{ wch: 16 },{ wch: 16 },{ wch: 34 },{ wch: 18 },{ wch: 18 },
+      { wch: 8 },{ wch: 8 },{ wch: 14 },{ wch: 16 },{ wch: 24 },{ wch: 18 },
+      { wch: 12 },{ wch: 14 },{ wch: 18 },{ wch: 12 },{ wch: 12 },{ wch: 20 },{ wch: 20 }
+    ];
+    XLSX.utils.book_append_sheet(wb, ws, String(dept).slice(0,31));
+  });
+
+  if (!wb.SheetNames.length) return toast('No data to export', true);
+  XLSX.writeFile(wb, `FAMMS_Masterfile_${currentDateISO()}.xlsx`);
+}
+
+function openAsset(barcode){
+  const bc = String(barcode || '').trim().toUpperCase();
+  const asset = state.assets.find(a => a.barcode === bc);
+  if (!asset) return toast('Asset not found', true);
+  state.currentBarcode = bc;
+  state.currentAsset = asset;
+  $('assetBarcode').value = bc;
+  renderAssetDetail(asset);
+  renderTimeline(bc);
+  setView('viewAsset');
+}
+
+function loadIntoDataEntry(barcode){
+  const a = state.assets.find(x => x.barcode === String(barcode).trim().toUpperCase());
+  if (!a) return;
+  $('e_barcode').value = a.barcode || '';
+  $('e_assetno').value = a.assetNo || '';
+  $('e_po').value = a.po || '';
+  $('e_serial').value = a.serial || '';
+  $('e_desc').value = a.desc || '';
+  $('e_brand').value = a.brand || '';
+  $('e_model').value = a.model || '';
+  $('e_uqty').value = a.qty ?? 1;
+  $('e_uom').value = a.uom || 'PCS';
+  $('e_unit').value = a.unitPrice ?? 0;
+  $('e_total').value = a.totalAmount ?? 0;
+  $('e_dept').value = a.dept || '';
+  $('e_emp').value = a.emp || '';
+  $('e_loc').value = a.loc || '';
+  $('e_desig').value = a.desig || '';
+  $('e_status').value = a.status || 'WORKING';
+  $('e_disp').value = a.disp || '';
+  $('e_remarks').value = a.remarks || '';
+  $('img_e_preview').src = a.photo || '';
+  $('e_photoPreview').style.display = a.photo ? 'block' : 'none';
+  $('entryAssetMsg').textContent = `Loaded ${a.barcode}`;
+}
+
+function normalizeTextNoSpace(s){ return normalizeText(s).replace(/\s+/g,''); }
+
+function scoreRowAgainstHeader(header){
+  const n = normalizeText(header);
+
+  if (n === 'employee' || n === 'employee name') return 'emp';
+
+  const aliases = {
+    barcode:['barcode','barcodenumber','barcode no','barcode no.'],
+    assetNo:['asset no','asset number','assetno','asset no.'],
+    po:['po','po no','ponumber','po number'],
+    serial:['serial','serial no','serial number'],
+    desc:['description','asset description','desc'],
+    brand:['brand'],
+    model:['model'],
+    qty:['qty','quantity'],
+    uom:['uom'],
+    unitPrice:['unit price','unitprice','unit'],
+    dept:['dept','department'],
+    emp:[],
+    loc:['location'],
+    status:['status'],
+    disp:['disposition','disp'],
+    remarks:['remarks']
+  };
+  for (const [key, arr] of Object.entries(aliases)){
+    if (arr.some(a => n.includes(normalizeText(a)))) return key;
+  }
+  return '';
+}
+
+function compressImage(file){
+  return new Promise(resolve => {
+    const r = new FileReader();
+    r.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if (w > 900){ h = Math.round(h * 900 / w); w = 900; }
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL('image/jpeg', 0.7));
+      };
+      img.src = e.target.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+function suggestionFillFromEmployee(emp, deptId, desigId){
+  const found = [...state.assets].reverse().find(a => normalizeText(a.emp) === normalizeText(emp));
+  if (!found) return;
+  if ($(deptId) && found.dept) $(deptId).value = found.dept;
+  if ($(desigId) && found.desig) $(desigId).value = found.desig;
+}
+
+function autoFillLbrFromBarcode(inputId){
+  const input = $(inputId);
+  if (!input || !input.value.trim()) return;
+  const bc = input.value.trim().toUpperCase();
+  const asset = state.assets.find(a => a.barcode === bc);
+  if (!asset) return;
+  $('el_desc').value = asset.desc || '';
+  $('el_acc').value = asset.emp || '';
+  $('el_dept').value = asset.dept || '';
+  $('el_qty').value = asset.qty || 1;
+  $('el_amt').value = asset.totalAmount || 0;
+}
+
+function clearEntryAsset(){
+  ['e_barcode','e_assetno','e_po','e_serial','e_desc','e_brand','e_model','e_uqty','e_unit','e_dept','e_emp','e_loc','e_desig','e_remarks'].forEach(id => $(id).value = '');
+  $('e_uom').value = 'PCS';
+  $('e_status').value = 'WORKING';
+  $('e_disp').value = '';
+  $('e_total').value = '';
+  $('img_e_preview').src = '';
+  $('e_photoPreview').style.display = 'none';
+  $('e_photo').value = '';
+  $('entryAssetMsg').textContent = '';
+}
+
+function addOrUpdateAsset(){
+  const bc = $('e_barcode').value.trim().toUpperCase();
+  if (!bc) return toast('Barcode required', true);
+  const idx = state.assets.findIndex(a => a.barcode === bc);
+  const existing = idx >= 0 ? state.assets[idx] : null;
+  const photo = $('img_e_preview').src || existing?.photo || '';
+  const asset = normalizeAsset({
+    barcode: bc,
+    assetNo: $('e_assetno').value,
+    po: $('e_po').value,
+    serial: $('e_serial').value,
+    desc: $('e_desc').value,
+    brand: $('e_brand').value,
+    model: $('e_model').value,
+    qty: parseNumberLike($('e_uqty').value, 1),
+    uom: $('e_uom').value || 'PCS',
+    unitPrice: parseNumberLike($('e_unit').value, 0),
+    dept: $('e_dept').value,
+    emp: $('e_emp').value,
+    loc: $('e_loc').value,
+    desig: $('e_desig').value,
+    status: $('e_status').value || 'WORKING',
+    disp: $('e_disp').value,
+    remarks: $('e_remarks').value,
+    photo,
+    archived: existing?.archived || false,
+    isManualEdit: true,
+    updatedAt: new Date().toISOString()
+  });
+  asset.totalAmount = parseNumberLike(asset.qty, 1) * parseNumberLike(asset.unitPrice, 0);
+  if (!asset.photo) return toast('Asset photo is required', true);
+  if (idx >= 0){
+    state.assets[idx] = asset;
+    addTimeline(bc,'UPDATE','Manual update');
+  }else{
+    state.assets.unshift(asset);
+    addTimeline(bc,'CREATE','Manual entry');
+  }
+  persistAll().then(() => { renderAll(); toast('Asset saved'); });
+}
+
+function startLbrBatch(){
+  if (!state.currentProof) return toast('Attach proof first', true);
+  $('entryBatchMsg').textContent = `Batch active: ${state.currentProof.name}`;
+  $('entryProofMsg').textContent = `Proof attached: ${state.currentProof.name}`;
+}
+
+function matchLbr(l){
+  const bc = String(l.barcode || '').trim().toUpperCase();
+  const asset = bc ? state.assets.find(a => a.barcode === bc) : null;
+  if (asset){
+    const nameMismatch = l.acc && normalizeText(asset.emp) !== normalizeText(l.acc);
+    const deptMismatch = l.dept && normalizeText(asset.dept) !== normalizeText(l.dept);
+    return { matchType:'BARCODE', flag:(nameMismatch || deptMismatch) ? 'DEEP' : 'OK', matchBarcode:asset.barcode, matchScore:1 };
+  }
+  let best = null, bestScore = 0;
+  const target = `${l.acc || ''} ${l.desc || ''}`;
+  state.assets.forEach(a => {
+    const score = Math.max(tokenScore(target, `${a.emp || ''} ${a.desc || ''}`), tokenScore(l.desc, a.desc));
+    if (score > bestScore){ bestScore = score; best = a; }
+  });
+  if (best && bestScore >= 0.45){
+    const nameMismatch = l.acc && normalizeText(best.emp) !== normalizeText(l.acc);
+    const deptMismatch = l.dept && normalizeText(best.dept) !== normalizeText(l.dept);
+    return { matchType:'FALLBACK', flag:(nameMismatch || deptMismatch) ? 'DEEP' : 'OK', matchBarcode:best.barcode, matchScore:bestScore };
+  }
+  return { matchType:'UNMATCHED', flag:'DEEP', matchBarcode:'', matchScore:0 };
+}
+
+function addPendingLbr(){
+  if (!state.currentProof) return toast('Attach proof first', true);
+  if (!$('el_desc').value.trim()) return toast('Description required', true);
+  const raw = normalizeLbr({
+    lbrno: $('el_lbrno').value || `LBR-${Date.now()}`,
+    date: $('el_date').value || currentDateISO(),
+    barcode: $('el_barcode').value,
+    acc: $('el_acc').value,
+    desc: $('el_desc').value,
+    qty: parseNumberLike($('el_qty').value, 1),
+    uom: $('el_uom').value || 'PCS',
+    amt: parseNumberLike($('el_amt').value, 0),
+    dept: $('el_dept').value,
+    remarks: $('el_remarks').value,
+    proofName: state.currentProof.name,
+    proofType: state.currentProof.type,
+    proofSize: state.currentProof.size,
+    proofData: state.currentProof.dataURL || '',
+    importedBy: 'manual',
+    importedAt: new Date().toISOString()
+  });
+  Object.assign(raw, matchLbr(raw));
+  state.pendingLbrs.push(raw);
+  renderPendingLbr();
+  ['el_barcode','el_acc','el_desc','el_qty','el_amt','el_dept','el_remarks'].forEach(id => $(id).value = '');
+  $('entryLbrMsg').textContent = `${state.pendingLbrs.length} line(s) pending`;
+}
+
+function renderPendingLbr(){
+  const tb = $('tblPending').querySelector('tbody');
+  tb.innerHTML = '';
+  state.pendingLbrs.forEach((p,i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escapeHtml(p.lbrno)}</td>
+      <td>${escapeHtml(p.date)}</td>
+      <td>${escapeHtml(p.barcode || '-')}</td>
+      <td class="left">${escapeHtml(p.desc)}</td>
+      <td>${escapeHtml(p.qty)}</td>
+      <td>${fmtMoney(p.amt)}</td>
+      <td>${escapeHtml(p.acc)}</td>
+      <td>${escapeHtml(p.dept)}</td>
+      <td>${escapeHtml(p.proofName || '-')}</td>
+      <td><button class="smallbtn danger" data-i="${i}">X</button></td>
+    `;
+    tr.querySelector('button').addEventListener('click', e => {
+      state.pendingLbrs.splice(Number(e.target.dataset.i),1);
+      renderPendingLbr();
+    });
+    tb.appendChild(tr);
+  });
+}
+
+async function savePendingLbr(){
+  if (!state.pendingLbrs.length) return toast('No pending LBRs', true);
+  for (const l of state.pendingLbrs){
+    l.id = l.id || uid();
+    state.lbrs.unshift(l);
+    addTimeline(l.barcode || l.matchBarcode || '', 'LBR', `Saved ${l.lbrno}`);
+  }
+  state.pendingLbrs = [];
+  $('el_proof').value = '';
+  state.currentProof = null;
+  $('entryBatchMsg').textContent = 'No batch started';
+  $('entryProofMsg').textContent = 'Attach proof file before starting batch.';
+  await persistAll();
+  renderAll();
+  toast('LBR batch saved');
+}
+
+function renderPendingLbrWrapper(){ renderPendingLbr(); }
+
+
+async function importWorkbook(file, kind='assets'){
+  if (!file) throw new Error('No file selected');
+
+  const prog = kind === 'assets' ? $('prog') : $('lbrProg');
+  const progTxt = kind === 'assets' ? $('progTxt') : $('lbrProgTxt');
+
+  const setProgress = (v, txt) => {
+    if (prog) prog.value = v;
+    if (progTxt) progTxt.textContent = txt || '';
+  };
+
+  try{
+    setProgress(5, 'Reading file...');
+    const data = await file.arrayBuffer();
+    const wb = XLSX.read(data, { type: 'array' });
+    const firstSheetName = wb.SheetNames[0];
+    const sheet = wb.Sheets[firstSheetName];
+
+// convert to JSON
+const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+
+let count = 0;
+    const normalizeHeader = s => String(s ?? '').toUpperCase().replace(/[\s_\-]+/g,'').trim();
+    const sheetPriority = name => {
+      const n = String(name || '').toUpperCase();
+      if (kind === 'assets'){
+        if (n.includes('MASTER')) return 0;
+        if (n.includes('DATA_ENTRY')) return 1;
+        if (n.includes('SMOC REFERENCE')) return 2;
+        if (n.includes('DATA VALIDATION')) return 3;
+        if (n.includes('PAF')) return 9;
+      }else{
+        if (n.includes('PAF')) return 0;
+        if (n.includes('LBR')) return 1;
+      }
+      return 5;
+    };
+
+    const candidateSheets = [...wb.SheetNames]
+      .filter(name => {
+        const n = String(name || '').toUpperCase();
+        if (kind === 'assets'){
+          return !/PAF|REFERENCE|BARCODE FINDER/i.test(n) || /MASTER/i.test(n) || /DATA_ENTRY/i.test(n) || /DATA VALIDATION/i.test(n);
+        }
+        return true;
+      })
+      .sort((a,b) => sheetPriority(a) - sheetPriority(b));
+
+    const headerAliases = kind === 'lbr'
+      ? {
+          lbrno: ['LBR #','LBR NO','LBR NUMBER','LBR'],
+          barcode: ['BARCODE NUMBER','BARCODE','BARCODE NO'],
+          desc: ['DESCRIPTION','ASSET DESCRIPTION','DESC'],
+          qty: ['QTY','QUANTITY'],
+          uom: ['UOM'],
+          amt: ['AMOUNT','AMT'],
+          acc: ['ACCOUNTABLE','EMPLOYEE'],
+          dept: ['DEPARTMENT','DEPT'],
+          remarks: ['REMARKS']
+        }
+      : {
+          barcode: ['BARCODE NUMBER','BARCODE','BARCODE NO','BARCODE NO.'],
+          assetNo: ['ASSET NO.','ASSET NO','ASSET NUMBER'],
+          po: ['PO NUMBER','PO NO','PO'],
+          desc: ['ASSET DESCRIPTION','DESCRIPTION','DESC'],
+          brand: ['BRAND'],
+          model: ['MODEL'],
+          qty: ['QUANTITY','QTY'],
+          uom: ['UOM'],
+          unitPrice: ['UNIT PRICE','UNITPRICE','UNIT'],
+          dept: ['DEPARTMENT','DEPT'],
+          emp: ['EMPLOYEE'],  // exact EMPLOYEE only by design
+          totalAmount: ['TOTAL AMOUNT','TOTAL AMT','TOTAL'],
+          loc: ['LOCATION'],
+          desig: ['DESIGNATION', 'POSITION'],
+          status: ['STATUS'],
+          disp: ['DISPOSITION','DISP'],
+          serial: ['SERIAL NUMBER','SERIAL','SERIAL NO'],
+          remarks: ['REMARKS'],
+          auditChecked: ['AUDIT CHECKED','CHECKED','COUNTED'],
+          auditCheckedBy: ['CHECKED BY'],
+          auditCheckedAt: ['CHECKED AT']
+        };
+
+    const normalizeCell = v => {
+      if (v instanceof Date) return v.toISOString().slice(0,10);
+      return String(v ?? '').trim();
+    };
+
+    const findHeaderIndex = (headers, names, exactOnly=false) => {
+      const normalized = headers.map(h => normalizeHeader(h));
+      if (exactOnly){
+        const exact = normalizeHeader(names[0]);
+        const idx = normalized.findIndex(h => h === exact);
+        if (idx >= 0) return idx;
+      }
+      for (let i = 0; i < normalized.length; i++){
+        for (const name of names){
+          const n = normalizeHeader(name);
+          if (normalized[i] === n || normalized[i].includes(n) || n.includes(normalized[i])) return i;
+        }
+      }
+      return -1;
+    };
+
+    const rowScore = (row, kind) => {
+      const n = row.map(c => normalizeHeader(c));
+      const wanted = kind === 'lbr'
+        ? ['LBR', 'BARCODE', 'ACCOUNTABLE', 'AMOUNT', 'DESCRIPTION', 'REMARKS']
+        : ['BARCODE', 'ASSET', 'PO', 'DESCRIPTION', 'BRAND', 'MODEL', 'EMPLOYEE', 'DEPARTMENT', 'SERIAL'];
+      let score = 0;
+      for (const cell of n){
+        for (const w of wanted){
+          if (cell.includes(normalizeHeader(w))) score++;
+        }
+      }
+      return score;
+    };
+
+    for (const sheetName of candidateSheets){
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header:1, defval:'', raw:false });
+      if (!rows || !rows.length) continue;
+
+      // choose the strongest header row within first 30 rows
+      let headerRowIndex = -1;
+      let bestScore = 0;
+      for (let i = 0; i < Math.min(rows.length, 30); i++){
+        const score = rowScore(rows[i], kind);
+        if (score > bestScore){
+          bestScore = score;
+          headerRowIndex = i;
+        }
+      }
+      if (headerRowIndex < 0) continue;
+      if (kind === 'assets' && bestScore < 4) continue;
+      if (kind === 'lbr' && bestScore < 3) continue;
+
+      const headers = rows[headerRowIndex];
+      const getIdx = (field, exactOnly=false) => findHeaderIndex(headers, headerAliases[field] || [], exactOnly);
+      const isAssetsSheet = kind === 'assets';
+
+      rows.slice(headerRowIndex + 1).forEach(r => {
+        if (!r || !r.some(v => String(v ?? '').trim() !== '')) return;
+
+        if (isAssetsSheet){
+          const idxBarcode = getIdx('barcode');
+          const barcode = normalizeCell(idxBarcode >= 0 ? r[idxBarcode] : '').replace(/\s+/g,'').toUpperCase();
+          if (!barcode) return;
+
+          const empIdx = getIdx('emp', true); // strict exact EMPLOYEE first
+          const idxTotalAmount = getIdx('totalAmount');
+          const asset = normalizeAsset({
+            barcode,
+            assetNo: normalizeCell(r[getIdx('assetNo')]),
+            po: normalizeCell(r[getIdx('po')]),
+            desc: normalizeCell(r[getIdx('desc')]),
+            brand: normalizeCell(r[getIdx('brand')]),
+            model: normalizeCell(r[getIdx('model')]),
+            qty: parseNumberLike(normalizeCell(r[getIdx('qty')]), 1),
+            uom: normalizeCell(r[getIdx('uom')]) || 'PCS',
+            unitPrice: parseNumberLike(normalizeCell(r[getIdx('unitPrice')]), 0),
+            totalAmount: idxTotalAmount >= 0 ? parseNumberLike(normalizeCell(r[idxTotalAmount]), '') : '',
+            dept: normalizeCell(r[getIdx('dept')]),
+            emp: normalizeCell(empIdx >= 0 ? r[empIdx] : r[getIdx('emp')]),
+            loc: normalizeCell(r[getIdx('loc')]),
+            desig: normalizeCell(r[getIdx('desig')]),
+            status: normalizeCell(r[getIdx('status')]) || 'WORKING',
+            disp: normalizeCell(r[getIdx('disp')]),
+            serial: normalizeCell(r[getIdx('serial')]),
+            remarks: normalizeCell(r[getIdx('remarks')]),
+            auditChecked: /^YES|Y|TRUE|1|CHECKED|COUNTED$/i.test(normalizeCell(r[getIdx('auditChecked')])),
+            auditCheckedBy: normalizeCell(r[getIdx('auditCheckedBy')]),
+            auditCheckedAt: normalizeCell(r[getIdx('auditCheckedAt')]),
+            updatedAt: new Date().toISOString()
+          });
+
+          asset.totalAmount = asset.totalAmount === '' || asset.totalAmount === null || asset.totalAmount === undefined
+            ? parseNumberLike(asset.qty, 1) * parseNumberLike(asset.unitPrice, 0)
+            : parseNumberLike(asset.totalAmount, parseNumberLike(asset.qty, 1) * parseNumberLike(asset.unitPrice, 0));
+          const existingIdx = state.assets.findIndex(x => x.barcode === asset.barcode);
+          if (existingIdx >= 0){
+            if (state.assets[existingIdx].isManualEdit) return;
+            state.assets[existingIdx] = { ...state.assets[existingIdx], ...asset, photo: state.assets[existingIdx].photo || asset.photo };
+          }else{
+            state.assets.unshift(asset);
+          }
+          count++;
+        }else{
+          const lbrno = normalizeCell(r[getIdx('lbrno')]) || `LBR-${Date.now()}`;
+          const barcode = normalizeCell(r[getIdx('barcode')]).replace(/\s+/g,'').toUpperCase();
+          const l = normalizeLbr({
+            lbrno,
+            date: normalizeCell(r[getIdx('date')]) || currentDateISO(),
+            barcode,
+            desc: normalizeCell(r[getIdx('desc')]),
+            qty: parseNumberLike(normalizeCell(r[getIdx('qty')]), 1),
+            uom: normalizeCell(r[getIdx('uom')]) || 'PCS',
+            amt: parseNumberLike(normalizeCell(r[getIdx('amt')]), 0),
+            acc: normalizeCell(r[getIdx('acc')]),
+            dept: normalizeCell(r[getIdx('dept')]),
+            remarks: normalizeCell(r[getIdx('remarks')]),
+            importedBy: $('lbrUploadedBy').value || '',
+            importedAt: new Date().toISOString()
+          });
+          Object.assign(l, matchLbr(l));
+          state.lbrs.unshift(l);
+          count++;
+        }
+      });
+    }
+
+    if (count === 0){
+      throw new Error(kind === 'assets'
+        ? 'No asset rows found. Check that the workbook has a MASTER sheet with BARCODE NUMBER and EMPLOYEE columns.'
+        : 'No LBR rows found. Check that the workbook has an LBR sheet with barcode/accountable columns.');
+    }
+
+    setProgress(85, 'Saving...');
+    await persistAll();
+    renderAll();
+    setProgress(100, 'Done');
+    toast(`${kind === 'assets' ? 'Assets' : 'LBR'} imported: ${count}`);
+    setTimeout(() => {
+      setProgress(0, '');
+    }, 1200);
+  }catch(err){
+    console.error('Import failed:', err);
+    setProgress(0, '');
+    toast(err?.message || 'Import failed', true);
+    throw err;
+  }
+}
+
+
+function exportJson(){
+  const blob = new Blob([JSON.stringify({ assets: state.assets, lbrs: state.lbrs, timeline: state.timeline, exportedAt: new Date().toISOString() }, null, 2)], { type:'application/json' });
+  downloadBlob(blob, 'famms-backup.json');
+}
+
+function exportFiltered(){
+  exportMasterfileWorkbook();
+}
+
+async function restoreJson(file){
+  const text = await file.text();
+  const parsed = JSON.parse(text);
+  if (!parsed.assets || !parsed.lbrs || !parsed.timeline) throw new Error('Invalid backup structure');
+  state.assets = parsed.assets.map(normalizeAsset);
+  state.lbrs = parsed.lbrs.map(normalizeLbr);
+  state.timeline = parsed.timeline.map(t => ({ id:t.id || uid(), barcode:String(t.barcode || '').toUpperCase(), date:t.date || new Date().toLocaleString(), action:t.action || '', details:t.details || '' }));
+  await idbClear('assets'); await idbClear('lbrs'); await idbClear('timeline');
+  await persistAll();
+  renderAll();
+  toast('Backup restored');
+}
+
+function wipeAll(){
+  if (!confirm('This will delete all assets, LBRs and history. Continue?')) return;
+  state.assets = []; state.lbrs = []; state.timeline = []; state.pendingLbrs = []; state.currentProof = null; state.currentAsset = null; state.currentBarcode = '';
+  idbClear('assets'); idbClear('lbrs'); idbClear('timeline');
+  persistAll().then(() => { clearEntryAsset(); renderAll(); toast('Local database wiped'); });
+}
+
+
+function printBarcode(){
+  const bc = $('assetBarcode').value.trim().toUpperCase();
+  const asset = state.assets.find(a => a.barcode === bc);
+  if (!asset) return toast('Load an asset first', true);
+  const w = window.open('', '_blank');
+  w.document.write(`
+    <html><head><title>Barcode ${escapeHtml(asset.barcode)}</title>
+    <style>body{font-family:Arial;margin:20px} .box{border:1px solid #ddd;padding:16px;border-radius:14px;display:inline-block} h2{margin:0 0 12px 0}</style>
+    </head><body>
+      <div class="box">
+        <h2>${escapeHtml(asset.desc || 'ASSET')}</h2>
+        <div>Barcode: ${escapeHtml(asset.barcode)}</div>
+        <svg id="bcsvg"></svg>
+        <div style="margin-top:8px;font-size:12px;color:#555">${escapeHtml(asset.assetNo || '')} ${escapeHtml(asset.model || '')}</div>
+      </div>
+      <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"><\/script>
+      <script>JsBarcode("#bcsvg","${asset.barcode}",{format:"CODE128",displayValue:true,height:50,fontSize:14});<\/script>
+    </body></html>
+  `);
+  w.document.close();
+}
+
+function renderPafPicker(){
+
+  const emp = $('p_emp').value;
+  const filter = normalizeText($('p_filter').value);
+  let assets = emp ? state.assets.filter(a => normalizeText(a.emp) === normalizeText(emp)) : [...state.assets];
+  if (filter) assets = assets.filter(a => normalizeText([a.barcode,a.desc,a.assetNo].join(' ')).includes(filter));
+  assets.sort((a,b)=>String(a.barcode).localeCompare(String(b.barcode)));
+  const list = $('p_pick');
+  list.innerHTML = '';
+  assets.forEach(a => {
+    const div = document.createElement('div');
+    div.className = 'pickitem';
+    div.innerHTML = `
+      <input type="checkbox" ${state.paf.selected.has(a.barcode) ? 'checked' : ''} data-bc="${escapeHtml(a.barcode)}" style="margin-top:4px" />
+      <div style="flex:1">
+        <label><strong>${escapeHtml(a.barcode)}</strong> — ${escapeHtml(a.desc)}</label>
+        <div class="picker-meta">${escapeHtml(a.assetNo || '-')} • ${escapeHtml(a.brand || '-') } • ${escapeHtml(a.model || '-') } • ${escapeHtml(a.dept || '-') } • ${fmtMoney(a.totalAmount)}</div>
+      </div>
+    `;
+    div.querySelector('input').addEventListener('change', e => {
+      if (e.target.checked) state.paf.selected.add(a.barcode);
+      else state.paf.selected.delete(a.barcode);
+      updatePafCount();
+    });
+    list.appendChild(div);
+  });
+  updatePafCount();
+}
+function updatePafCount(){ $('p_count').textContent = `${state.paf.selected.size} selected`; }
+
+function chunkArray(arr, size=10){
+  const out = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
+
+function buildPAFItems(){
+  const emp = $('p_emp').value;
+  const single = $('p_barcode').value.trim().toUpperCase();
+  const selected = [...state.paf.selected];
+  let assets = [];
+  if (single){
+    const a = state.assets.find(x => x.barcode === single);
+    if (a) assets = [a];
+  }else if (selected.length){
+    assets = state.assets.filter(a => selected.includes(a.barcode));
+  }else if (emp){
+    assets = state.assets.filter(a => normalizeText(a.emp) === normalizeText(emp));
+  }
+  return assets.filter(Boolean);
+}
+
+function buildPafMeta(assets){
+  // Kunin ang employee name at position mula sa napiling data
+  const employee = $('p_emp').value || assets[0]?.emp || '';
+  const position = assets.find(a => a.desig)?.desig || assets[0]?.desig || '';
+  
+  // Kunin ang filename mula sa file input o local storage
+  let fileName = 'FIXED ASSET'; 
+  const fileInput = $('fileInput');
+  
+  if (fileInput && fileInput.files && fileInput.files.length > 0) {
+    // Kung may naka-select na file sa input box
+    fileName = fileInput.files[0].name.replace(/\.[^/.]+$/, "");
+    localStorage.setItem('famms_last_filename', fileName); // I-save agad
+  } else if (localStorage.getItem('famms_last_filename')) {
+    // Kung wala sa input box, kunin ang huling nai-save na filename
+    fileName = localStorage.getItem('famms_last_filename');
+  }
+
+  // Awtomatikong idadagdag ang "SCMC/" bago ang pangalan ng file
+  let companyName = 'SCMC/' + fileName.toUpperCase();
+
+  return {
+    employee,
+    position,
+    company: companyName, // Ito ang lalabas sa mismong form
+    issuedBy: $('p_issuedBy').value || 'RONNIE M. REYNANCIA',
+    date: $('p_date').value || currentDateISO(),
+    remarks: $('p_remarks').value || ''
+  };
+}
+function generatePAF() {
+  const doc = new jsPDF('p', 'mm', 'a4');
+  const assets = buildPAFItems();
+  if (!assets.length) return null;
+  
+  const meta = buildPafMeta(assets);
+  const forms = chunkArray(assets, 10); // 10 items max per form
+  const sheets = chunkArray(forms, 1); // 1 form of assets = 1 page (since we print 2 copies of the SAME form per page)
+
+  sheets.forEach((sheetForms, pageIdx) => {
+    if (pageIdx > 0) doc.addPage();
+    sheetForms.forEach((items) => {
+      // formNo 0 = EMPLOYEE COPY (Top half)
+      drawPafForm(doc, items, meta, 10, 10, 190, 135, pageIdx, 0);
+      
+      // formNo 1 = WAREHOUSE COPY (Bottom half)
+      // A4 height is 297mm. Half is ~148.5mm, so starting at 155 is perfect.
+      drawPafForm(doc, items, meta, 10, 155, 190, 135, pageIdx, 1);
+    });
+  });
+
+  state.lastPafDoc = doc;
+  return doc;
+}
+
+function drawPafForm(doc, items, meta, x, y, w, h, sheetNo, formNo){
+  const total = items.reduce((s,a)=>s + Number(a.totalAmount||0),0);
+
+  /* ===== HEADER ===== */
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(11);
+  doc.text('FIXED ASSET PROPERTY ACCOUNTABILITY FORM', x + w/2, y + 4, { align:'center' });
+
+  doc.setFontSize(9);
+ doc.text(meta.company, x + w/2, y + 9, { align:'center' });
+
+  // Moved Copy Label to TOP RIGHT Corner
+  doc.setFontSize(8);
+  doc.text(formNo === 0 ? 'EMPLOYEE COPY' : 'WAREHOUSE COPY', x + w, y + 4, { align:'right' });
+
+  /* ===== META TABLE ===== */
+  // Moved meta table up to remove the crowded space
+  let metaY = y + 14; 
+  const metaRowH = 6;
+  const midX = x + w/2;
+
+  // Outer Box & Rows
+  doc.rect(x, metaY, w, metaRowH * 4);
+  doc.line(x, metaY + metaRowH, x + w, metaY + metaRowH);
+  doc.line(x, metaY + metaRowH*2, x + w, metaY + metaRowH*2);
+  doc.line(x, metaY + metaRowH*3, x + w, metaY + metaRowH*3);
+  doc.line(midX, metaY, midX, metaY + metaRowH*3); 
+
+  // Labels
+  doc.setFontSize(8);
+  doc.setFont('helvetica','bold');
+  doc.text('NAME', x + 2, metaY + 4.5);
+  doc.text('DELIVERY DATE', midX + 2, metaY + 4.5);
+  
+  doc.text('POSITION', x + 2, metaY + metaRowH + 4.5);
+  doc.text('REMARKS', midX + 2, metaY + metaRowH + 4.5);
+  
+  doc.text('COMPANY', x + 2, metaY + metaRowH*2 + 4.5);
+  doc.text('ISSUED DATE', midX + 2, metaY + metaRowH*2 + 4.5);
+  
+  doc.text('DEPARTMENT', x + 2, metaY + metaRowH*3 + 4.5);
+
+  // Values
+  doc.setFont('helvetica','normal');
+  doc.text(meta.employee || '', x + 25, metaY + 4.5);
+  doc.text(meta.date || '', midX + 30, metaY + 4.5);
+  
+  doc.text(meta.position || '', x + 25, metaY + metaRowH + 4.5);
+  doc.text(meta.remarks || '', midX + 30, metaY + metaRowH + 4.5);
+  
+  doc.text(meta.company || '', x + 25, metaY + metaRowH*2 + 4.5);
+  doc.text(meta.date || '', midX + 30, metaY + metaRowH*2 + 4.5);
+  
+  doc.text(items[0]?.dept || '', x + 25, metaY + metaRowH*3 + 4.5);
+
+  /* ===== ASSET TABLE ===== */
+  let tableY = metaY + metaRowH*4 + 4;
+  const rowH = 6;
+
+  const cols = {
+    no: x + 2,
+    po: x + 10,
+    asset: x + 35,
+    qty: x + 58,
+    desc: x + 68,
+    serial: x + 130,
+    barcode: x + 158,
+    amount: x + w - 2
+  };
+
+  // Table Header (Black)
+  doc.setFillColor(0);
+  doc.rect(x, tableY, w, rowH, 'F');
+  doc.setTextColor(255);
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(7);
+
+  doc.text('NO', cols.no, tableY + 4);
+  doc.text('PO NO', cols.po, tableY + 4);
+  doc.text('ASSET NO', cols.asset, tableY + 4);
+  doc.text('QTY', cols.qty, tableY + 4);
+  doc.text('DESCRIPTION', cols.desc, tableY + 4);
+  doc.text('SERIAL NO', cols.serial, tableY + 4);
+  doc.text('BARCODE', cols.barcode, tableY + 4);
+  doc.text('AMOUNT', cols.amount, tableY + 4, { align:'right' });
+
+  doc.setTextColor(0);
+  doc.setFont('helvetica','normal');
+
+  // Rows
+  items.forEach((a,i)=>{
+    tableY += rowH;
+    doc.rect(x, tableY, w, rowH);
+    doc.text(String(i+1), cols.no, tableY + 4);
+    doc.text(a.po || '', cols.po, tableY + 4);
+    doc.text(a.assetNo || '', cols.asset, tableY + 4);
+    doc.text(String(a.qty||1), cols.qty, tableY + 4);
+    
+    const descText = String(a.desc || '');
+    doc.text(descText.length > 38 ? descText.substring(0, 38) + '...' : descText, cols.desc, tableY + 4);
+    
+    doc.text(a.serial || '', cols.serial, tableY + 4);
+    doc.text(a.barcode || '', cols.barcode, tableY + 4);
+    doc.text(fmtMoney(a.totalAmount||0), cols.amount, tableY + 4, { align:'right' });
+  });
+
+  /* ===== TOTAL ROW ===== */
+  tableY += rowH;
+  doc.rect(x, tableY, w, rowH);
+  doc.setFont('helvetica','bold');
+  doc.text('TOTAL AMOUNT (PHP)', cols.barcode + 8, tableY + 4, { align:'right' });
+  doc.text(fmtMoney(total), cols.amount, tableY + 4, { align:'right' });
+
+  /* ===== UNDERTAKINGS & RULES ===== */
+  tableY += 8;
+  doc.setFontSize(7);
+  doc.setFont('helvetica','normal');
+  doc.text(
+    `I hereby manifest sole responsibility and further hold myself accountable for the listed items and undertake that:\n1. I will use the equipment only for which it is intended.\n2. I will allow authorized company officials at any reasonable time to inspect the properties.\n3. I will not assign, transfer, or encumber the property without written consent.\n4. I will at all times take good care of the property and return it upon separation or transfer.`,
+    x, tableY
+  );
+
+  /* ===== SIGNATURE FOOTER ===== */
+  tableY += 20;
+  doc.setFontSize(8);
+
+  // Prepared by
+  doc.text('Prepared by:', x, tableY);
+  doc.line(x, tableY + 8, x + 60, tableY + 8); // Signature line
+  doc.setFont('helvetica','bold');
+  doc.text((meta.issuedBy || 'RONNIE M. REYNANCIA').toUpperCase(), x, tableY + 12);
+  doc.setFont('helvetica','normal');
+  doc.text('Warehouse Supervisor', x, tableY + 16);
+
+  // Accounted to
+  doc.text('Accounted to:', midX + 10, tableY);
+  doc.line(midX + 10, tableY + 8, midX + 70, tableY + 8); // Signature line
+  doc.setFont('helvetica','bold');
+  doc.text((meta.employee || '').toUpperCase(), midX + 10, tableY + 12);
+  doc.setFont('helvetica','normal');
+  doc.text(meta.position || '', midX + 10, tableY + 16);
+}
+
+function renderPafFormHTML(items, meta, sheetNo){
+  const total = items.reduce((s,a)=>s + Number(a.totalAmount||0),0);
+
+  const renderSingleForm = (copyLabel) => `
+    <div class="paf-form" style="position: relative; margin-bottom: 8mm;">
+      <div style="position: absolute; top: 5mm; right: 5mm; font-size: 10px; font-weight: bold;">
+        ${copyLabel}
+      </div>
+      <div class="paf-head" style="margin-bottom: 12px;">
+        FIXED ASSET PROPERTY ACCOUNTABILITY FORM<br>
+        <span style="font-size: 10px; font-weight: normal;">${meta.company}</span>
+      </div>
+      <table class="paf-grid">
+        <tr>
+          <td class="paf-label">NAME</td>
+          <td class="paf-value">${meta.employee}</td>
+          <td class="paf-label">DELIVERY DATE</td>
+          <td class="paf-value">${meta.date}</td>
+        </tr>
+        <tr>
+          <td class="paf-label">POSITION</td>
+          <td class="paf-value">${meta.position || ''}</td>
+          <td class="paf-label">REMARKS</td>
+          <td class="paf-value">${meta.remarks || ''}</td>
+        </tr>
+        <tr>
+          <td class="paf-label">COMPANY</td>
+          <td class="paf-value">${meta.company}</td>
+          <td class="paf-label">ISSUED DATE</td>
+          <td class="paf-value">${meta.date}</td>
+        </tr>
+        <tr>
+          <td class="paf-label">DEPARTMENT</td>
+          <td class="paf-value" colspan="3">${items[0]?.dept || ''}</td>
+        </tr>
+      </table>
+      <table class="paf-items">
+        <thead>
+          <tr>
+            <th>NO</th>
+            <th>PO NO</th>
+            <th>ASSET NO</th>
+            <th>QTY</th>
+            <th>DESCRIPTION</th>
+            <th>SERIAL NO</th>
+            <th>BARCODE</th>
+            <th>AMOUNT</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${items.map((a,i)=>`
+            <tr>
+              <td>${i+1}</td>
+              <td>${a.po || ''}</td>
+              <td>${a.assetNo || ''}</td>
+              <td>${a.qty || 1}</td>
+              <td>${a.desc || ''}</td>
+              <td>${a.serial || ''}</td>
+              <td>${a.barcode || ''}</td>
+              <td style="text-align:right">${fmtMoney(a.totalAmount||0)}</td>
+            </tr>
+          `).join('')}
+          <tr>
+            <td colspan="7" style="text-align:right; font-weight:bold; border-right:none;">TOTAL AMOUNT (PHP)</td>
+            <td style="text-align:right; font-weight:bold;">${fmtMoney(total)}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="paf-rules" style="margin-top: 10px; margin-bottom: 10px;">
+        I hereby manifest sole responsibility and further hold myself accountable for the listed items and undertake that:<br>
+        1. I will use the equipment only for which it is intended.<br>
+        2. I will allow authorized company officials at any reasonable time to inspect the properties.<br>
+        3. I will not assign, transfer, or encumber the property without written consent.<br>
+        4. I will at all times take good care of the property and return it upon separation or transfer.
+      </div>
+      <div class="paf-footer" style="margin-top: 20px; display: flex;">
+        <div class="paf-sign" style="flex: 1;">
+          <div style="margin-bottom: 24px;">Prepared by:</div>
+          <div style="border-bottom: 1px solid #000; width: 80%; margin-bottom: 4px;"></div>
+          <div class="paf-sign-name" style="font-weight: 800; font-size: 10px;">${(meta.issuedBy || 'RONNIE M. REYNANCIA').toUpperCase()}</div>
+          <div>Warehouse Supervisor</div>
+        </div>
+        <div class="paf-sign" style="flex: 1;">
+          <div style="margin-bottom: 24px;">Accounted to:</div>
+          <div style="border-bottom: 1px solid #000; width: 80%; margin-bottom: 4px;"></div>
+          <div class="paf-sign-name" style="font-weight: 800; font-size: 10px;">${(meta.employee).toUpperCase()}</div>
+          <div>${meta.position || ''}</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Mag-aadd ng page break base sa dami ng laman
+  const divider = items.length <= 10 
+    ? `<div style="border-bottom: 1px dashed #ccc; margin: 10px 0;"></div>`
+    : `<div style="page-break-after: always; margin: 20px 0;"></div>`;
+
+  return `
+    <div class="paf-page" style="page-break-after: always; display: flex; flex-direction: column;">
+      ${renderSingleForm('EMPLOYEE COPY')}
+      ${divider}
+      ${renderSingleForm('WAREHOUSE COPY')}
+    </div>
+  `;
+}
+function setupAutoPopulate(){
+  $('e_emp').addEventListener('blur', () => suggestionFillFromEmployee('e_emp','e_dept','e_desig'));
+  $('el_barcode').addEventListener('input', debounce(() => autoFillLbrFromBarcode('el_barcode'), 120));
+  $('assetBarcode').addEventListener('input', debounce(e => {
+    const bc = e.target.value.trim().toUpperCase();
+    if (bc.length >= 3) {
+      const asset = state.assets.find(a => a.barcode === bc);
+      if (asset){ state.currentBarcode = bc; state.currentAsset = asset; renderAssetDetail(asset); renderTimeline(bc); }
+    }
+  }, 100));
+}
+function setupFilters(){
+  $('q').addEventListener('input', debounce(e => { state.filters.homeQ = e.target.value; renderAssets(); }, 180));
+  ['dept','emp','status','disp','loc'].forEach(id => $(id).addEventListener('change', e => { state.filters[id] = e.target.value; renderAssets(); }));
+  $('showArchived').addEventListener('change', e => { state.filters.showArchived = e.target.checked; renderAssets(); });
+  $('rowLimit').addEventListener('change', e => { state.filters.rowLimit = Number(e.target.value || 0); renderAssets(); });
+  $('btnClearFilters').addEventListener('click', () => {
+    $('q').value=''; $('dept').value='ALL'; $('emp').value='ALL'; $('status').value='ALL'; $('disp').value='ALL'; $('loc').value='ALL'; $('showArchived').checked=false; $('rowLimit').value='500';
+    state.filters = { homeQ:'', dept:'ALL', emp:'ALL', status:'ALL', disp:'ALL', loc:'ALL', showArchived:false, rowLimit:500 };
+    renderAssets();
+  });
+  $('btnRefresh').addEventListener('click', renderAssets);
+  $('homeTableWrap').addEventListener('scroll', debounce(renderAssets, 10));
+}
+function setupLbrFilters(){
+  $('l_q').addEventListener('input', debounce(e => { state.lbrFilters.q = e.target.value; renderLbrs(); }, 180));
+  $('l_lbr').addEventListener('change', e => { state.lbrFilters.lbr = e.target.value; renderLbrs(); });
+  $('l_dept').addEventListener('change', e => { state.lbrFilters.dept = e.target.value; renderLbrs(); });
+  $('l_match').addEventListener('change', e => { state.lbrFilters.match = e.target.value; renderLbrs(); });
+  $('l_flag').addEventListener('change', e => { state.lbrFilters.flag = e.target.value; renderLbrs(); });
+  $('lbrRowLimit').addEventListener('change', e => { state.lbrFilters.rowLimit = Number(e.target.value || 0); renderLbrs(); });
+  $('btnRefreshLbr').addEventListener('click', renderLbrs);
+  $('lbrTableWrap').addEventListener('scroll', debounce(renderLbrs, 10));
+}
+function setupHomeActions(){
+  $('btnImport').addEventListener('click', async () => {
+    const file = $('fileInput').files[0];
+    if (!file) return toast('Select Excel/CSV file first', true);
+    
+    // I-save ang filename (tinatanggal ang .xlsx / .csv extension sa dulo)
+    localStorage.setItem('famms_last_filename', file.name.replace(/\.[^/.]+$/, ""));
+    
+    $('importInfo').textContent = 'Importing...';
+    await importWorkbook(file, 'assets');
+    $('importInfo').textContent = 'Import complete.';
+  });
+  $('btnBackup').addEventListener('click', exportJson);
+  $('btnRestore').addEventListener('click', async () => {
+    const file = $('restoreInput').files[0];
+    if (!file) return toast('Select JSON backup file', true);
+    try{
+      await restoreJson(file);
+      $('importInfo').textContent = 'Backup restored.';
+    }catch(e){
+      console.error(e);
+      toast('Restore failed', true);
+    }
+  });
+  $('btnWipe').addEventListener('click', wipeAll);
+  $('btnExport').addEventListener('click', exportFiltered);
+}
+function setupEntryActions(){
+  $('e_uqty').addEventListener('input', () => $('e_total').value = (Number($('e_uqty').value || 1) * Number($('e_unit').value || 0)).toFixed(2));
+  $('e_unit').addEventListener('input', () => $('e_total').value = (Number($('e_uqty').value || 1) * Number($('e_unit').value || 0)).toFixed(2));
+  $('btnEntrySaveAsset').addEventListener('click', addOrUpdateAsset);
+  $('btnEntryClearAsset').addEventListener('click', clearEntryAsset);
+  $('el_proof').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const dataURL = f.type.startsWith('image/') ? await compressImage(f) : '';
+    state.currentProof = { name:f.name, type:f.type, size:f.size, dataURL };
+    $('entryProofMsg').textContent = `Proof attached: ${f.name}`;
+    $('entryBatchMsg').textContent = `Ready: ${f.name}`;
+  });
+  $('btnEntryStartLbrBatch').addEventListener('click', startLbrBatch);
+  $('btnEntryAddLine').addEventListener('click', addPendingLbr);
+  $('btnEntrySaveAll').addEventListener('click', savePendingLbr);
+}
+function setupAssetActions(){
+  $('btnLoadAsset').addEventListener('click', () => openAsset($('assetBarcode').value));
+  $('btnPrintBarcode').addEventListener('click', printBarcode);
+  $('btnEditAsset').addEventListener('click', () => {
+    if (!state.currentAsset) return toast('Load an asset first', true);
+    $('assetEditWrap').classList.remove('hidden');
+    $('ae_desc').value = state.currentAsset.desc || '';
+    $('ae_emp').value = state.currentAsset.emp || '';
+    $('ae_dept').value = state.currentAsset.dept || '';
+    $('ae_loc').value = state.currentAsset.loc || '';
+    $('ae_photoPreview').dataset.newPhoto = '';
+    if (state.currentAsset.photo){
+      $('ae_photoPreview').src = state.currentAsset.photo;
+      $('ae_photoPreview').style.display = 'block';
+    }else{
+      $('ae_photoPreview').style.display = 'none';
+    }
+  });
+  $('btnAssetSaveEdit').addEventListener('click', saveAssetEdit);
+  $('btnAssetCancelEdit').addEventListener('click', cancelAssetEdit);
+  $('btnUnlock').addEventListener('click', unlockManualEdit);
+  $('btnArchive').addEventListener('click', () => toggleArchive(true));
+  $('btnRestoreAsset').addEventListener('click', () => toggleArchive(false));
+  $('btnTransfer').addEventListener('click', transferAsset);
+  $('btnDispose').addEventListener('click', disposeAsset);
+  $('assetPhoto').addEventListener('click', () => { const src = $('assetPhoto').src; if (src) window.open(src, '_blank'); });
+  $('ae_photo').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const data = await compressImage(f);
+    $('ae_photoPreview').src = data;
+    $('ae_photoPreview').style.display = 'block';
+    $('ae_photoPreview').dataset.newPhoto = data;
+  });
+  $('assetBarcode').addEventListener('keydown', e => { if (e.key === 'Enter') openAsset($('assetBarcode').value); });
+}
+function setupPafActions(){
+  $('p_emp').addEventListener('change', () => { state.paf.selected.clear(); renderPafPicker(); renderPAFPreview(); renderGovernancePanel(); });
+  $('p_filter').addEventListener('input', debounce(() => { renderPafPicker(); renderPAFPreview(); }, 120));
+  $('btnPSelectAll').addEventListener('click', () => {
+    state.paf.selected.clear();
+    document.querySelectorAll('#p_pick input[type="checkbox"]').forEach(cb => {
+      cb.checked = true;
+      state.paf.selected.add(cb.dataset.bc);
+    });
+    updatePafCount();
+    renderPAFPreview();
+  });
+  $('btnPClear').addEventListener('click', () => {
+    state.paf.selected.clear();
+    renderPafPicker();
+    renderPAFPreview();
+  });
+  $('btnGenPaf').addEventListener('click', () => {
+    renderPAFPreview();
+    const doc = generatePAF();
+    if (doc) {
+      const fname = `PAF_${($('p_emp').value || 'EMP').replace(/\s+/g,'_')}_${currentDateISO()}.pdf`;
+      doc.save(fname);
+      $('p_msg').textContent = `Generated ${fname}`;
+      toast('PAF generated');
+    }
+  });
+  $('btnPrintPaf').addEventListener('click', printPaf);
+  $('p_barcode').addEventListener('input', () => renderPAFPreview());
+}
+function setupLbrActions(){
+  $('lbrFileInput').addEventListener('change', e => { const file = e.target.files[0]; if (file) $('lbrInfo').textContent = `Ready: ${file.name}`; });
+  $('btnImportLbr').addEventListener('click', async () => {
+    const file = $('lbrFileInput').files[0];
+    if (!file) return toast('Select LBR file first', true);
+    await importWorkbook(file, 'lbr');
+    $('lbrInfo').textContent = 'LBR import complete.';
+  });
+  $('btnLbrTemplate').addEventListener('click', () => {
+    const csv = 'LBR #,Date Submitted,Barcode,Description,Qty,UOM,Amount,Accountable,Department,Remarks\n';
+    downloadBlob(new Blob([csv], { type:'text/csv' }), 'LBR_Template.csv');
+  });
+  $('btnExportLbr').addEventListener('click', () => {
+    const rows = getFilteredLbrs().map(l => ({
+      lbrno:l.lbrno, date:l.date, barcode:l.barcode, desc:l.desc, qty:l.qty, uom:l.uom, amount:l.amt, acc:l.acc, dept:l.dept, match:l.matchType, flag:l.flag, remarks:l.remarks
+    }));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'LBR Report');
+    XLSX.writeFile(wb, `LBR_Report_${currentDateISO()}.xlsx`);
+  });
+  $('btnLbrModalClose').addEventListener('click', () => $('lbrModalBack').style.display = 'none');
+  $('btnLbrModalSave').addEventListener('click', saveLbrModal);
+  $('btnLbrModalDelete').addEventListener('click', () => {
+    const id = Number($('ml_id').value);
+    if (id) deleteLbr(id);
+    $('lbrModalBack').style.display = 'none';
+  });
+  $('lbrModalBack').addEventListener('click', e => { if (e.target.id === 'lbrModalBack') $('lbrModalBack').style.display = 'none'; });
+}
+
+function setupGovernanceActions(){
+  document.addEventListener('change', e => {
+    if (e.target?.classList?.contains('auditChk')) toggleAuditCheck(e.target.dataset.bc, e.target.checked);
+  });
+  
+  document.addEventListener('click', e => {
+    // Tanging Smart Turnover buttons na lang ang nandito:
+    if (e.target?.id === 'btnResignOnly') handleOneClickResign();
+    if (e.target?.id === 'btnTurnoverAll') handleTurnoverAll();
+    if (e.target?.id === 'btnViewEmpHistory') viewEmployeeHistory();
+  });
+}
+
+function renderAll(){
+  normalizeAuditAndClearance();
+  renderSummary();
+  refreshDatalists();
+  renderAssets();
+  renderLbrs();
+  renderPafPicker();
+  renderGovernancePanel();
+  if (state.currentAsset) renderAssetDetail(state.currentAsset);
+  if (state.currentBarcode) renderTimeline(state.currentBarcode);
+}
+
+function setupAutoPopulate(){
+  $('e_emp').addEventListener('blur', () => suggestionFillFromEmployee('e_emp','e_dept','e_desig'));
+  $('el_barcode').addEventListener('input', debounce(() => autoFillLbrFromBarcode('el_barcode'), 120));
+  $('assetBarcode').addEventListener('input', debounce(e => {
+    const bc = e.target.value.trim().toUpperCase();
+    if (bc.length >= 3) {
+      const asset = state.assets.find(a => a.barcode === bc);
+      if (asset){ state.currentBarcode = bc; state.currentAsset = asset; renderAssetDetail(asset); renderTimeline(bc); }
+    }
+  }, 100));
+}
+
+function saveEmployeeMeta(){
+  try{
+    localStorage.setItem('famms_employee_meta', JSON.stringify(state.employeeMeta || {}));
+  }catch(e){}
+}
+
+function syncEmployeeRegistry(){
+  const names = uniq(state.assets.map(a => a.emp));
+  const prev = state.employeeMeta || {};
+  state.employees = names.map(name => {
+    const meta = prev[name] || {};
+    return {
+      name,
+      status: meta.status || 'ACTIVE',
+      adminOverride: !!meta.adminOverride,
+      clearanceStatus: meta.clearanceStatus || 'UNCLEARED'
+    };
+  });
+}
+
+function getLbrSettlementState(barcode){
+  const lines = state.lbrs.filter(l => normalizeText(l.barcode) === normalizeText(barcode));
+  if (!lines.length) return { exists:false, settled:false, badRemarks:[], remarks:'' };
+  const bad = [];
+  const remarks = lines.map(l => `${l.remarks || ''}`.trim()).join(' | ');
+  lines.forEach(l => {
+    const r = normalizeText(l.remarks || '');
+    if (!r || r.includes('pending') || r.includes('for follow up') || r.includes('not yet settled')) bad.push(l);
+  });
+  return { exists:true, settled: bad.length === 0, badRemarks: bad, remarks };
+}
+
+function employeeAssetHistory(emp){
+  const key = normalizeText(emp);
+  return state.assets.filter(a => normalizeText(a.emp) === key || (Array.isArray(a.history) && a.history.some(h => normalizeText(h?.from?.emp) === key)));
+}
+
+function computeEmployeeClearance(emp){
+  const employee = String(emp || '').trim();
+  const meta = state.employeeMeta[employee] || { status: 'ACTIVE' };
+  const assets = employeeAssetHistory(employee);
+  const resigned = normalizeText(meta.status) === 'resigned';
+  const unresolved = [];
+  assets.forEach(a => {
+    const currentOwned = normalizeText(a.emp) === normalizeText(employee);
+    const transferredAway = Array.isArray(a.history) && a.history.some(h => normalizeText(h?.from?.emp) === normalizeText(employee) && normalizeText(h?.to?.emp) !== normalizeText(employee));
+    const disposed = ['DISPOSAL','DAMAGE','LOSS'].includes(String(a.disp || '').toUpperCase()) || ['DISPOSAL','DAMAGE','LOSS'].includes(String(a.status || '').toUpperCase());
+    const lbr = getLbrSettlementState(a.barcode);
+    const settled = lbr.exists ? lbr.settled : false;
+    const ok = transferredAway || disposed || settled;
+    if (currentOwned || !ok) unresolved.push({ a, transferredAway, disposed, settled, lbr });
+  });
+
+  const status = resigned && unresolved.length === 0 ? 'CLEARED' : 'UNCLEARED';
+  return {
+    employee,
+    status,
+    resigned,
+    totalAssets: assets.length,
+    unresolvedCount: unresolved.length,
+    counted: assets.filter(a => a.auditChecked).length,
+    notCounted: assets.filter(a => !a.auditChecked).length,
+    unresolved
+  };
+}
+
+function refreshEmployeeMetaDerived(){
+  syncEmployeeRegistry();
+  state.employees.forEach(e => {
+    const clearance = computeEmployeeClearance(e.name);
+    state.employeeMeta[e.name] = { ...(state.employeeMeta[e.name] || {}), clearanceStatus: clearance.status, status: state.employeeMeta[e.name]?.status || e.status || 'ACTIVE' };
+  });
+  saveEmployeeMeta();
+}
+
+function setSelectedEmployeeStatus(name, status, adminOverride=false){
+  const emp = String(name || '').trim();
+  if (!emp) return;
+  state.employeeMeta[emp] = state.employeeMeta[emp] || {};
+  state.employeeMeta[emp].status = status;
+  state.employeeMeta[emp].adminOverride = !!adminOverride;
+  refreshEmployeeMetaDerived();
+}
+
+function toggleAssetCheck(barcode, checked){
+  const bc = String(barcode || '').trim().toUpperCase();
+  const a = state.assets.find(x => x.barcode === bc);
+  if (!a) return;
+  a.auditChecked = !!checked;
+  a.auditCheckedBy = checked ? ($('bulkBy')?.value || $('p_issuedBy')?.value || 'AUDITOR') : '';
+  a.auditCheckedAt = checked ? new Date().toISOString() : '';
+  a.updatedAt = new Date().toISOString();
+  state.assets = state.assets.map(x => x.barcode === bc ? normalizeAsset(a) : x);
+  if (checked) state.selectedAssets.add(bc); else state.selectedAssets.delete(bc);
+  addTimeline(bc, checked ? 'AUDIT CHECK' : 'AUDIT UNCHECK', checked ? `Checked by: ${a.auditCheckedBy}` : 'Unchecked');
+  renderGovernancePanel();
+}
+
+function getSelectedAssets(){
+  return state.assets.filter(a => state.selectedAssets.has(a.barcode));
+}
+
+function bulkTransferSelected(){
+  const selected = getSelectedAssets();
+  if (!selected.length) return toast('Select assets first', true);
+
+  const reason = $('bulkReason').value || 'DEPARTMENT_TRANSFER';
+  const toEmp = String($('bulkToEmp').value || '').trim();
+  const toDept = String($('bulkToDept').value || '').trim();
+  const toLoc = String($('bulkToLoc').value || '').trim();
+  const toDesig = String($('bulkToDesig').value || '').trim();
+  const by = String($('bulkBy').value || '').trim() || 'SYSTEM';
+  const date = $('bulkDate').value || currentDateISO();
+  const notes = String($('bulkNotes').value || '').trim();
+
+  selected.forEach(asset => {
+    const old = { emp: asset.emp, dept: asset.dept, loc: asset.loc, desig: asset.desig, status: asset.status };
+    if (reason === 'PROMOTION'){
+      if (toEmp) asset.emp = toEmp;
+      if (toDesig) asset.desig = toDesig;
+    }else if (reason === 'RESIGNED_REPLACEMENT'){
+      if (toEmp) asset.emp = toEmp;
+      if (toDept) asset.dept = toDept;
+      if (toLoc) asset.loc = toLoc;
+    }else{
+      if (toDept) asset.dept = toDept;
+      if (toLoc) asset.loc = toLoc;
+      if (toEmp) asset.emp = toEmp;
+      if (toDesig) asset.desig = toDesig;
+    }
+    asset.history = Array.isArray(asset.history) ? asset.history : [];
+    asset.history.unshift({
+      type: 'TRANSFER',
+      reason,
+      at: new Date().toISOString(),
+      by,
+      from: old,
+      to: { emp: asset.emp, dept: asset.dept, loc: asset.loc, desig: asset.desig }
+    });
+    asset.updatedAt = new Date().toISOString();
+    asset.isManualEdit = true;
+    const fixed = normalizeAsset(asset);
+    const idx = state.assets.findIndex(x => x.barcode === fixed.barcode);
+    if (idx >= 0) state.assets[idx] = fixed;
+    addTimeline(fixed.barcode, 'BULK TRANSFER', `Reason: ${reason}\nDate: ${date}\nBy: ${by}\nFrom: ${old.emp || '-'} / ${old.dept || '-'} / ${old.loc || '-'}\nTo: ${fixed.emp || '-'} / ${fixed.dept || '-'} / ${fixed.loc || '-'}\nNotes: ${notes || '-'}`);
+  });
+
+  state.selectedAssets.clear();
+  persistAll().then(() => { renderAll(); renderGovernancePanel(); toast(`Transferred ${selected.length} asset(s)`); });
+}
+
+function renderGovernancePanel(){
+  const panel = $('govPanel');
+  if (!panel) return;
+  refreshEmployeeMetaDerived();
+
+  const empSel = $('govEmpSelect');
+  if (empSel){
+    const current = empSel.value;
+    empSel.innerHTML = '<option value="">Select Employee</option>' + state.employees.map(e => `<option value="${escapeHtml(e.name)}">${escapeHtml(e.name)} (${e.status})</option>`).join('');
+    empSel.value = current && state.employees.some(e => e.name === current) ? current : (state.employees[0]?.name || '');
+  }
+
+  const emp = empSel ? empSel.value : '';
+  const clear = emp ? computeEmployeeClearance(emp) : null;
+  
+  const countEl = $('selectedCount');
+  if (countEl) countEl.textContent = `${state.selectedAssets.size} selected`;
+}
+
+function injectGovernancePanel(){
+  const panel = $('govPanel');
+  if (!panel || panel.innerHTML.trim() !== '') return;
+
+  panel.innerHTML = `
+    <!-- INALIS NA NATIN YUNG REDUNDANT NA BUTTONS AT ADMIN OVERRIDE -->
+    
+    <div class="card" style="padding:12px; border-left: 4px solid #ef4444; background: #fffcfc;">
+      <div class="premium-head red">⚠️ Smart Turnover & Resignation Wizard</div>
+      
+      <div class="controls">
+        <input id="rt_fromEmp" placeholder="Search Resigning Employee" list="dl_emp" style="min-width:220px" />
+        <button id="btnResignOnly" class="danger">1-Click Resign</button>
+        <span class="small" style="margin:0 5px;">➔</span>
+        <input id="rt_toEmp" placeholder="Transfer Accountability To" list="dl_emp" style="min-width:220px" />
+        <button id="btnTurnoverAll" class="good">Turnover Assets</button>
+        <button id="btnViewEmpHistory" class="ghost">View History</button>
+      </div>
+      <div class="small" style="margin-top:8px">
+        * <b>Partial Transfer:</b> I-check (tick) muna sa table sa baba ang mga specific assets na gusto mong ilipat bago i-click ang Turnover.<br>
+        * <b>Full Transfer & Clear:</b> Wag mag-check ng kahit ano sa table. Kapag kinlick ang Turnover, LAHAT ng assets ililipat at magiging RESIGNED ang profile.
+      </div>
+    </div>
+  `;
+}
+function normalizeAuditAndClearance(){
+  state.assets = state.assets.map(a => normalizeAsset(a));
+  refreshEmployeeMetaDerived();
+  state.assets.forEach(a => {
+    const lbr = getLbrSettlementState(a.barcode);
+    const resigned = normalizeText(state.employeeMeta[a.emp]?.status || '') === 'resigned';
+    const settled = !lbr.exists || lbr.settled;
+    const assetResolved = ['DISPOSAL','DAMAGE','LOSS'].includes(String(a.disp || '').toUpperCase()) || ['DISPOSAL','DAMAGE','LOSS'].includes(String(a.status || '').toUpperCase()) || settled;
+    a.clearanceStatus = resigned && assetResolved ? 'CLEARED' : 'UNCLEARED';
+  });
+}
+
+function exportMasterfileWorkbook(){
+  const groups = new Map();
+  state.assets.forEach(a => {
+    const dept = a.dept || 'UNASSIGNED';
+    if (!groups.has(dept)) groups.set(dept, []);
+    groups.get(dept).push(a);
+  });
+  const wb = XLSX.utils.book_new();
+  const company = 'SM Prime Holdings Inc.';
+  const branch = 'SM CITY OLONGAPO CENTRAL';
+  const generated = new Date();
+
+  [...groups.keys()].sort((a,b)=>a.localeCompare(b)).forEach(dept => {
+    const rows = [...groups.get(dept)].sort((a,b) => {
+      const empCmp = String(a.emp || '').localeCompare(String(b.emp || ''));
+      if (empCmp) return empCmp;
+      return String(a.barcode || '').localeCompare(String(b.barcode || ''));
+    });
+
+    const headers = ['Barcode','AssetNo','PO','AssetDescription','PODescription','Brand','Model','Quantity','UOM','UnitPrice','TotalAmount','DocumentNo','VendorName','SerialNumber','DeliveryDate','IssuedDate','Department','Employee','Designation','Location','Status','ClearanceStatus','AuditChecked'];
+    const ws = XLSX.utils.aoa_to_sheet([
+      [company],
+      ['FAMMS ASSET MASTERFILE'],
+      [dept],
+      [`Generated: ${generated.toLocaleString()}`],
+      [],
+      headers
+    ]);
+
+    XLSX.utils.sheet_add_json(ws, rows.map(a => ({
+      Barcode: String(a.barcode || ''),
+      AssetNo: String(a.assetNo || ''),
+      PO: String(a.po || ''),
+      AssetDescription: String(a.desc || ''),
+      PODescription: String(a.po || ''),
+      Brand: String(a.brand || ''),
+      Model: String(a.model || ''),
+      Quantity: Number(a.qty || 0),
+      UOM: String(a.uom || ''),
+      UnitPrice: Number(a.unitPrice || 0),
+      TotalAmount: Number(a.totalAmount || 0),
+      DocumentNo: '',
+      VendorName: '',
+      SerialNumber: String(a.serial || ''),
+      DeliveryDate: a.createdAt ? new Date(a.createdAt) : '',
+      IssuedDate: a.updatedAt ? new Date(a.updatedAt) : '',
+      Department: String(a.dept || ''),
+      Employee: String(a.emp || ''),
+      Designation: String(a.desig || ''),
+      Location: String(a.loc || ''),
+      Status: String(a.status || ''),
+      ClearanceStatus: String(a.clearanceStatus || 'UNCLEARED'),
+      AuditChecked: a.auditChecked ? 'YES' : 'NO'
+    })), { origin: 'A7', skipHeader: true });
+
+    const startRow = 7;
+    const endRow = startRow + rows.length - 1;
+    ws['!merges'] = [
+      { s:{r:0,c:0}, e:{r:0,c:headers.length-1} },
+      { s:{r:1,c:0}, e:{r:1,c:headers.length-1} },
+      { s:{r:2,c:0}, e:{r:2,c:headers.length-1} },
+      { s:{r:3,c:0}, e:{r:3,c:headers.length-1} }
+    ];
+    ws['!autofilter'] = { ref: `A6:W${Math.max(endRow, 6)}` };
+    ws['!freeze'] = { xSplit: 0, ySplit: 6, topLeftCell: 'A7', activePane: 'bottomLeft', state: 'frozen' };
+    ws['!cols'] = [
+      { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 34 }, { wch: 34 }, { wch: 16 }, { wch: 16 },
+      { wch: 8 }, { wch: 10 }, { wch: 14 }, { wch: 16 }, { wch: 14 }, { wch: 18 }, { wch: 18 },
+      { wch: 14 }, { wch: 14 }, { wch: 18 }, { wch: 24 }, { wch: 24 }, { wch: 18 }, { wch: 14 },
+      { wch: 16 }, { wch: 12 }
+    ];
+    const countTotal = rows.reduce((s,a)=>s + Number(a.qty || 0), 0);
+    const amountTotal = rows.reduce((s,a)=>s + Number(a.totalAmount || 0), 0);
+    const summaryRow = endRow + 2;
+    ws[`A${summaryRow}`] = { v: 'TOTAL ASSET COUNT', t: 's' };
+    ws[`B${summaryRow}`] = { v: countTotal, t: 'n' };
+    ws[`D${summaryRow}`] = { v: 'TOTAL ASSET AMOUNT', t: 's' };
+    ws[`E${summaryRow}`] = { v: amountTotal, t: 'n' };
+
+    XLSX.utils.book_append_sheet(wb, ws, String(dept).slice(0,31));
+  });
+
+  XLSX.writeFile(wb, `FAMMS_MASTERFILE_${currentDateISO()}.xlsx`);
+}
+
+function setupMisc(){
+  $('p_barcode').addEventListener('input', () => {
+    const bc = $('p_barcode').value.trim().toUpperCase();
+    if (bc){
+      const a = state.assets.find(x => x.barcode === bc);
+      if (a){
+        $('p_emp').value = a.emp || $('p_emp').value;
+      }
+    }
+  });
+}
+
+function renderPafPreviewOnLoad(){
+  renderPAFPreview();
+}
+
+function populatePAFEmployees(){
+  const sel = $('p_emp');
+  if (!sel) return;
+  const current = sel.value || '';
+  const emps = uniq(state.assets.map(a => a.emp));
+  sel.innerHTML = '<option value="">Select Employee</option>' + emps.map(e => `<option value="${escapeHtml(e)}">${escapeHtml(e)}</option>`).join('');
+  if (current && emps.includes(current)) sel.value = current;
+}
+
+async function init(){
+  
+  // --- AUTO-PREMIUM HEADER UPGRADE SA LAHAT NG TABS ---
+  document.querySelectorAll('.view h2').forEach(header => {
+    // Kunin ang lumang text (hal. "Data Entry (Manual)")
+    const text = header.textContent.trim();
+    
+    // Gumawa ng bagong container gamit ang Premium Card design natin
+    const div = document.createElement('div');
+    div.className = 'premium-head';
+    div.style.marginBottom = '16px'; // Dagdag espasyo sa ilalim
+    div.style.fontSize = '14px';     // Medyo lakihan natin ng konti
+    
+    // Lagyan ng icon para mas maganda
+    div.innerHTML = `📌 ${text}`;
+    
+    // Palitan ang lumang header ng bagong premium header
+    header.replaceWith(div);
+  });
+  // ---------------------------------------------------
+
+
+  // --- ADD THIS BLOCK TO APPLY COLORS TO ALL MAJOR BUTTONS ---
+  const saveButtons = ['btnImport', 'btnEntrySaveAsset', 'btnEntrySaveAll', 'btnAssetSaveEdit', 'btnTransfer', 'btnDispose', 'btnGenPaf', 'btnImportLbr', 'btnLbrModalSave', 'btnBulkTransfer', 'btnSaveEmpStatus'];
+  saveButtons.forEach(id => { if($(id)) $(id).classList.add('good'); });
+  // -----------------------------------------------------------
+
+  await openDB();
+  state.assets = await idbGetAll('assets');
+  // ... (tuloy-tuloy lang ang existing code) ...
+  state.assets = await idbGetAll('assets');
+  state.lbrs = await idbGetAll('lbrs');
+  state.timeline = await idbGetAll('timeline');
+  normalizeAll();
+  buildLists();
+  populatePAFEmployees();
+  bindNav();
+  setupHomeActions();
+  setupEntryActions();
+  setupAssetActions();
+  setupPafActions();
+  setupLbrActions();
+  setupGovernanceActions();
+  setupAutoPopulate();
+  injectGovernancePanel();
+  setupFilters();
+  setupLbrFilters();
+  setupMisc();
+  $('el_date').value = currentDateISO();
+  $('p_date').value = currentDateISO();
+  $('t_date').value = currentDateISO();
+  $('d_date').value = currentDateISO();
+  $('e_status').value = 'WORKING';
+  $('e_uom').value = 'PCS';
+  $('el_uom').value = 'PCS';
+  $('e_total').value = '0.00';
+  setView('viewHome');
+  renderAll();
+  renderPAFPreview();
+  toast('System ready');
+}
+
+function bindNav(){
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const id = a.getAttribute('href').replace('#','');
+      setView('view' + id.charAt(0).toUpperCase() + id.slice(1));
+      if (id === 'paf'){ renderPafPicker(); renderPAFPreview(); }
+      if (id === 'lbr') renderLbrs();
+    });
+  });
+}
+
+function findHeaderIndex(headers, names, exactOnly=false){
+  const normalized = (headers || []).map(h => normalizeTextNoSpace(h));
+  const wanted = (Array.isArray(names) ? names : [names]).filter(Boolean).map(n => normalizeTextNoSpace(n));
+  if (!wanted.length) return -1;
+  if (exactOnly){
+    const exact = wanted[0];
+    const idx = normalized.findIndex(h => h === exact);
+    if (idx >= 0) return idx;
+  }
+  for (let i = 0; i < normalized.length; i++){
+    for (const n of wanted){
+      if (normalized[i] === n || normalized[i].includes(n) || n.includes(normalized[i])) return i;
+    }
+  }
+  return -1;
+}
+
+function renderLbrs(){
+  const tbody = $('tblLbr').querySelector('tbody');
+  const data = getFilteredLbrs();
+  const limit = Number(state.lbrFilters.rowLimit || 0);
+  const rows = limit > 0 ? data.slice(0, limit) : data;
+  tbody.innerHTML = '';
+
+  rows.forEach(l => {
+    const tr = document.createElement('tr');
+    if (l.matchType === 'UNMATCHED') tr.classList.add('lbrflag');
+    if (l.matchType && l.matchType !== 'UNMATCHED') tr.classList.add('lbrmatch');
+    tr.innerHTML = `
+      <td>${escapeHtml(l.lbrno)}</td>
+      <td>${escapeHtml(l.date)}</td>
+      <td>${escapeHtml(l.barcode || '-')}</td>
+      <td class="left">${escapeHtml(l.desc)}</td>
+      <td>${escapeHtml(l.qty)}</td>
+      <td>${escapeHtml(l.uom)}</td>
+      <td>${fmtMoney(l.amt)}</td>
+      <td>${escapeHtml(l.acc)}</td>
+      <td>${escapeHtml(l.dept)}</td>
+      <td><span class="badge ${l.matchType === 'UNMATCHED' ? 'unmatched' : 'lbr'}">${escapeHtml(l.matchType || 'PENDING')}</span></td>
+      <td><span class="badge ${l.flag === 'DEEP' ? 'flag' : 'soft'}">${escapeHtml(l.flag || 'OK')}</span></td>
+      <td class="left">${escapeHtml(l.remarks)}</td>
+      <td>
+        <button class="smallbtn ghost" data-act="edit">Edit</button>
+        <button class="smallbtn danger" data-act="delete">Del</button>
+      </td>
+    `;
+    tr.addEventListener('click', e => {
+      const act = e.target?.dataset?.act;
+      if (act === 'edit') return openLbrModal(l.id);
+      if (act === 'delete') return deleteLbr(l.id);
+      if (l.barcode) openAsset(l.barcode);
+    });
+    tbody.appendChild(tr);
+  });
+
+  $('l_lines').textContent = state.lbrs.length;
+  $('l_matched').textContent = state.lbrs.filter(l => l.matchType && l.matchType !== 'UNMATCHED').length;
+  $('l_unmatched').textContent = state.lbrs.filter(l => l.matchType === 'UNMATCHED').length;
+  $('l_amount').textContent = fmtMoney(state.lbrs.reduce((s, l) => s + Number(l.amt || 0), 0));
+  $('lbrInfo').textContent = `Showing ${rows.length} of ${data.length} LBR rows`;
+}
+
+function openLbrModal(id){
+  const l = state.lbrs.find(x => Number(x.id) === Number(id));
+  if (!l) return toast('LBR not found', true);
+  $('ml_id').value = l.id;
+  $('ml_lbrno').value = l.lbrno || '';
+  $('ml_date').value = l.date || currentDateISO();
+  $('ml_barcode').value = l.barcode || '';
+  $('ml_acc').value = l.acc || '';
+  $('ml_desc').value = l.desc || '';
+  $('ml_qty').value = l.qty ?? 1;
+  $('ml_uom').value = l.uom || 'PCS';
+  $('ml_amt').value = l.amt ?? 0;
+  $('ml_dept').value = l.dept || '';
+  $('ml_remarks').value = l.remarks || '';
+  $('lbrModalHint').textContent = l.matchType ? `Match: ${l.matchType}${l.flag ? ' • Flag: ' + l.flag : ''}` : 'No match yet';
+  $('lbrModalBack').style.display = 'flex';
+}
+
+function saveLbrModal(){
+  const id = Number($('ml_id').value);
+  const idx = state.lbrs.findIndex(x => Number(x.id) === id);
+  if (idx < 0) return toast('LBR not found', true);
+  const current = state.lbrs[idx];
+  const updated = normalizeLbr({
+    ...current,
+    lbrno: $('ml_lbrno').value,
+    date: $('ml_date').value || currentDateISO(),
+    barcode: $('ml_barcode').value,
+    acc: $('ml_acc').value,
+    desc: $('ml_desc').value,
+    qty: Number($('ml_qty').value || 1),
+    uom: $('ml_uom').value || 'PCS',
+    amt: Number($('ml_amt').value || 0),
+    dept: $('ml_dept').value,
+    remarks: $('ml_remarks').value,
+    importedAt: current.importedAt || new Date().toISOString(),
+    importedBy: current.importedBy || $('lbrUploadedBy').value || ''
+  });
+  Object.assign(updated, matchLbr(updated));
+  state.lbrs[idx] = updated;
+  addTimeline(updated.barcode || updated.matchBarcode || '', 'LBR UPDATED', `Updated ${updated.lbrno}`);
+  persistAll().then(() => {
+    renderAll();
+    $('lbrModalBack').style.display = 'none';
+    toast('LBR saved');
+  });
+}
+
+function deleteLbr(id){
+  const idx = state.lbrs.findIndex(x => Number(x.id) === Number(id));
+  if (idx < 0) return toast('LBR not found', true);
+  const removed = state.lbrs[idx];
+  if (!confirm(`Delete ${removed.lbrno}?`)) return;
+  state.lbrs.splice(idx, 1);
+  addTimeline(removed.barcode || removed.matchBarcode || '', 'LBR DELETED', `Deleted ${removed.lbrno}`);
+  persistAll().then(() => {
+    renderAll();
+    $('lbrModalBack').style.display = 'none';
+    toast('LBR deleted');
+  });
+}
+
+function saveAssetEdit(){
+  if (!state.currentAsset) return toast('Load an asset first', true);
+  const bc = state.currentAsset.barcode;
+  const idx = state.assets.findIndex(x => x.barcode === bc);
+  if (idx < 0) return toast('Asset not found', true);
+  const a = { ...state.assets[idx] };
+  a.desc = $('ae_desc').value.trim();
+  a.emp = $('ae_emp').value.trim();
+  a.dept = $('ae_dept').value.trim();
+  a.loc = $('ae_loc').value.trim();
+  if ($('ae_photoPreview').dataset.newPhoto) a.photo = $('ae_photoPreview').dataset.newPhoto;
+  a.isManualEdit = true;
+  a.updatedAt = new Date().toISOString();
+  state.assets[idx] = normalizeAsset(a);
+  state.currentAsset = state.assets[idx];
+  addTimeline(bc, 'ASSET EDITED', 'Edited asset details');
+  persistAll().then(() => {
+    renderAll();
+    $('assetEditWrap').classList.add('hidden');
+    toast('Asset updated');
+  });
+}
+
+function unlockManualEdit(){
+  if (!state.currentAsset) return toast('Load an asset first', true);
+  const idx = state.assets.findIndex(x => x.barcode === state.currentAsset.barcode);
+  if (idx < 0) return;
+  state.assets[idx].isManualEdit = false;
+  state.assets[idx].updatedAt = new Date().toISOString();
+  addTimeline(state.currentAsset.barcode, 'UNLOCKED', 'Manual edit protection cleared');
+  persistAll().then(() => { renderAll(); toast('Manual edit unlocked'); });
+}
+
+function toggleArchive(archived){
+  if (!state.currentAsset) return toast('Load an asset first', true);
+  const idx = state.assets.findIndex(x => x.barcode === state.currentAsset.barcode);
+  if (idx < 0) return;
+  state.assets[idx].archived = !!archived;
+  state.assets[idx].updatedAt = new Date().toISOString();
+  addTimeline(state.currentAsset.barcode, archived ? 'ARCHIVED' : 'RESTORED', archived ? 'Asset archived' : 'Asset restored');
+  persistAll().then(() => { renderAll(); toast(archived ? 'Asset archived' : 'Asset restored'); });
+}
+
+function transferAsset(){
+  if (!state.currentAsset) return toast('Load an asset first', true);
+  const idx = state.assets.findIndex(x => x.barcode === state.currentAsset.barcode);
+  if (idx < 0) return;
+  const a = { ...state.assets[idx] };
+  const old = { emp: a.emp, dept: a.dept, loc: a.loc, desig: a.desig };
+  const qty = Number($('t_qty').value || a.qty || 1);
+  a.qty = qty;
+  a.emp = $('t_toEmp').value.trim() || a.emp;
+  a.dept = $('t_toDept').value.trim() || a.dept;
+  a.loc = $('t_toLoc').value.trim() || a.loc;
+  a.desig = $('t_toDesig').value.trim() || a.desig;
+  a.updatedAt = new Date().toISOString();
+  a.isManualEdit = true;
+  a.history = Array.isArray(a.history) ? a.history : [];
+  a.history.unshift({
+    type: 'TRANSFER',
+    ref: $('t_ref').value.trim() || '',
+    date: $('t_date').value || currentDateISO(),
+    by: $('t_by').value.trim() || 'SYSTEM',
+    notes: $('t_notes').value.trim() || '',
+    from: old,
+    to: { emp: a.emp, dept: a.dept, loc: a.loc, desig: a.desig }
+  });
+  state.assets[idx] = normalizeAsset(a);
+  state.currentAsset = state.assets[idx];
+  addTimeline(a.barcode, 'TRANSFER', `From ${old.emp || '-'} / ${old.dept || '-'} to ${a.emp || '-'} / ${a.dept || '-'}`);
+  persistAll().then(() => { renderAll(); toast('Transfer saved'); });
+}
+
+function disposeAsset(){
+  if (!state.currentAsset) return toast('Load an asset first', true);
+  const idx = state.assets.findIndex(x => x.barcode === state.currentAsset.barcode);
+  if (idx < 0) return;
+  const type = $('d_type').value || 'DISPOSAL';
+  const a = { ...state.assets[idx] };
+  a.disp = type;
+  a.status = type;
+  a.updatedAt = new Date().toISOString();
+  a.isManualEdit = true;
+  a.history = Array.isArray(a.history) ? a.history : [];
+  a.history.unshift({
+    type,
+    ref: $('d_ref').value.trim() || '',
+    date: $('d_date').value || currentDateISO(),
+    by: $('d_by').value.trim() || 'SYSTEM',
+    qty: Number($('d_qty').value || a.qty || 1),
+    notes: $('d_notes').value.trim() || ''
+  });
+  state.assets[idx] = normalizeAsset(a);
+  state.currentAsset = state.assets[idx];
+  addTimeline(a.barcode, type, $('d_notes').value.trim() || `${type} recorded`);
+  persistAll().then(() => { renderAll(); toast(`${type} saved`); });
+}
+
+function renderPAFPreview(){
+  const assets = buildPAFItems();
+  const wrap = $('pafPrint');
+  wrap.innerHTML = '';
+
+  if (!assets.length){
+    wrap.innerHTML = `<div class="small">Generate a PAF to preview here.</div>`;
+    return;
+  }
+
+  const meta = buildPafMeta(assets);
+  // BINAGO: 20 items max per form
+  const forms = chunkArray(assets, 20); 
+
+  forms.forEach((items, sheetIndex)=>{
+    const holder = document.createElement('div');
+    holder.innerHTML = renderPafFormHTML(items, meta, sheetIndex);
+    wrap.appendChild(holder.firstElementChild);
+  });
+
+  $('p_msg').textContent =
+    `Preview ready: ${assets.length} item(s), ${forms.length} form(s).`;
+}
+function generatePAF() {
+  const doc = new jsPDF('p', 'mm', 'a4');
+  const assets = buildPAFItems();
+  if (!assets.length) return null;
+  
+  const meta = buildPafMeta(assets);
+  // BINAGO: 20 items max per form
+  const forms = chunkArray(assets, 20); 
+
+  forms.forEach((items, idx) => {
+    if (idx > 0) doc.addPage();
+    
+    if (items.length <= 10) {
+      // KASYA SA ISANG PAGE: 10 items or less (Hahatiin sa gitna)
+      drawPafForm(doc, items, meta, 10, 10, 190, 135, idx, 0); // Employee Copy
+      drawPafForm(doc, items, meta, 10, 150, 190, 135, idx, 1); // Warehouse Copy
+      doc.setLineDashPattern([2, 2], 0);
+      doc.line(10, 142, 200, 142);
+      doc.setLineDashPattern([], 0); 
+    } else {
+      // HINDI KASYA: Kung lagpas 10 items, 1 form per page na
+      drawPafForm(doc, items, meta, 10, 10, 190, 277, idx, 0); // Employee Copy (Full page)
+      doc.addPage(); // Gagawa ng bagong pahina
+      drawPafForm(doc, items, meta, 10, 10, 190, 277, idx, 1); // Warehouse Copy (Full page)
+    }
+  });
+
+  state.lastPafDoc = doc;
+  return doc;
+}
+function printPaf(){
+  const doc = state.lastPafDoc || generatePAF();
+  if (!doc) {
+    toast('No PAF to print', true);
+    return;
+  }
+
+  const blob = doc.output('blob');
+  const url = URL.createObjectURL(blob);
+
+  const w = window.open(url);
+  if (!w) {
+    toast('Popup blocked. Allow popups.', true);
+    return;
+  }
+
+  w.onload = () => {
+    w.focus();
+    w.print();
+  };
+}
+
+function cancelAssetEdit() {
+  $('assetEditWrap').classList.add('hidden');
+  
+  // clear preview
+  $('ae_photoPreview').style.display = 'none';
+  $('ae_photoPreview').src = '';
+  
+  state.currentAsset = null;
+}
+// ==========================================
+// RESIGNATION & TURNOVER MODULE
+// ==========================================
+
+function handleOneClickResign() {
+  const emp = $('rt_fromEmp').value.trim();
+  if (!emp) return toast('Please search/select a resigning employee first', true);
+  
+  setSelectedEmployeeStatus(emp, 'RESIGNED', false);
+  addTimeline('SYSTEM', 'EMPLOYEE RESIGNED', `Status of ${emp} updated to RESIGNED in 1-click.`);
+  
+  persistAll().then(() => {
+    renderAll();
+    toast(`${emp} successfully marked as RESIGNED!`);
+  });
+}
+
+function handleTurnoverAll() {
+  const fromEmp = $('rt_fromEmp').value.trim();
+  const toEmp = $('rt_toEmp').value.trim();
+  
+  if (!fromEmp || !toEmp) return toast('Please select both resigning and receiving employees', true);
+  if (fromEmp === toEmp) return toast('Cannot transfer accountability to the same person', true);
+
+  // Kunin lahat ng naka-check na boxes sa main table
+  const checkedBoxes = Array.from(document.querySelectorAll('.auditChk:checked')).map(cb => cb.dataset.bc);
+
+  // Hanapin lahat ng assets ng resigning employee
+  let assetsToTransfer = state.assets.filter(a => normalizeText(a.emp) === normalizeText(fromEmp));
+  if (!assetsToTransfer.length) return toast(`No active assets found for ${fromEmp}`, true);
+
+  // LOGIC: Kung may naka-check na specific items, yun lang ang ililipat (PARTIAL)
+  let isPartial = false;
+  if (checkedBoxes.length > 0) {
+    assetsToTransfer = assetsToTransfer.filter(a => checkedBoxes.includes(a.barcode));
+    if (!assetsToTransfer.length) return toast('None of the checked items belong to the selected resigning employee.', true);
+    isPartial = true;
+  }
+
+  const date = currentDateISO();
+  
+  // Ilipat ang bawat asset at i-record sa history
+  assetsToTransfer.forEach(asset => {
+    const oldEmp = asset.emp;
+    asset.emp = toEmp;
+    asset.updatedAt = new Date().toISOString();
+    asset.isManualEdit = true;
+    asset.auditChecked = false; // Tanggalin ang check mark after lumipat
+    
+    // I-bind sa asset history
+    asset.history = Array.isArray(asset.history) ? asset.history : [];
+    asset.history.unshift({
+      type: 'TURNOVER',
+      date: date,
+      from: { emp: oldEmp },
+      to: { emp: toEmp }
+    });
+    
+    // I-record sa global timeline 
+    addTimeline(asset.barcode, isPartial ? 'PARTIAL TURNOVER' : 'FULL TURNOVER', `Transferred from ${oldEmp} to ${toEmp}`);
+    
+    const idx = state.assets.findIndex(x => x.barcode === asset.barcode);
+    if (idx >= 0) state.assets[idx] = normalizeAsset(asset);
+  });
+
+  // Linisin ang mga naka-check
+  state.bulkSelection.clear();
+  state.selectedAssets.clear();
+
+  // KUNG FULL TURNOVER: Automatic na i-mark as Resigned
+  if (!isPartial) {
+    setSelectedEmployeeStatus(fromEmp, 'RESIGNED', false);
+  }
+
+  persistAll().then(() => {
+    renderAll();
+    toast(`${isPartial ? 'Partial' : 'Full'} Turnover complete! ${assetsToTransfer.length} asset(s) transferred to ${toEmp}.`);
+    
+    // I-clear ang pangalan sa box kapag nailipat na lahat
+    if (!isPartial) {
+      $('rt_fromEmp').value = '';
+      $('rt_toEmp').value = '';
+    }
+  });
+}
+function viewEmployeeHistory() {
+  const emp = $('rt_fromEmp').value.trim();
+  if (!emp) return toast('Please search an employee to view their history', true);
+  
+  // Hanapin lahat ng timeline events na may kinalaman sa employee name na ito
+  const history = state.timeline.filter(t => 
+    (t.details && t.details.toUpperCase().includes(emp.toUpperCase())) || 
+    (t.action && t.action.toUpperCase().includes(emp.toUpperCase()))
+  );
+  
+  if (!history.length) return toast(`No historical records found for ${emp}`, true);
+  
+  // Gagawa tayo ng simpleng popup text para makita agad ang bukod na history nila
+  let histText = `--- RECORDING HISTORY FOR: ${emp.toUpperCase()} ---\n\n`;
+  history.slice(0, 20).forEach(h => {
+    histText += `• [${h.date}] ${h.action}\n  ${h.details}\n\n`;
+  });
+  
+  if (history.length > 20) histText += `...and ${history.length - 20} more older records.`;
+  
+  alert(histText);
+}
+window.openAsset = openAsset;
+window.loadIntoDataEntry = loadIntoDataEntry;
+window.cancelAssetEdit = cancelAssetEdit;
+
+init().catch(err => {
+  console.error(err);
+  toast('Init failed. Open console.', true);
+});
+function renderCatalog() {
+  const grid = document.getElementById('catalogGrid');
+  if (!grid) return;
+  
+  const q = (document.getElementById('catSearch')?.value || '').toLowerCase();
+  
+  // 1. I-group ang assets per Employee
+  const groups = {};
+  state.assets.forEach(a => {
+    if (a.archived) return;
+    const name = (a.emp || 'UNASSIGNED').toString().trim().toUpperCase();
+    
+    // Filter logic
+    if (q && !name.includes(q) && !a.barcode.toLowerCase().includes(q) && !(a.desc||'').toLowerCase().includes(q)) return;
+    
+    if (!groups[name]) groups[name] = [];
+    groups[name].push(a);
+  });
+
+  // 2. I-sort ang names A-Z
+  const sortedNames = Object.keys(groups).sort();
+
+  // 3. I-drawing ang UI
+  if (sortedNames.length === 0) {
+    grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 50px; color: #64748b;">No matching assets found.</div>';
+    return;
+  }
+
+  // Baguhin natin ang grid structure para maging vertical groups
+  grid.style.display = 'block'; 
+  
+  grid.innerHTML = sortedNames.map(name => `
+    <div style="margin-bottom: 30px;">
+      <div style="background: #f1f5f9; padding: 8px 15px; border-radius: 8px; font-weight: 900; color: #0b3a8f; margin-bottom: 12px; display: flex; justify-content: space-between; border-left: 5px solid #0b3a8f;">
+        <span>👤 ${name}</span>
+        <span style="font-size: 11px; opacity: 0.7;">${groups[name].length} Items</span>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+        ${groups[name].map(a => `
+          <div class="card" style="padding:0; overflow:hidden; cursor:pointer; border: 1px solid #e5e7eb; position: relative;" onclick="openAsset('${a.barcode}')">
+            <div style="height:140px; background:#f8fafc; display:flex; align-items:center; justify-content:center;">
+              <img src="${a.photo || 'https://via.placeholder.com/300x200?text=No+Photo'}" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div style="padding:10px;">
+              <div style="font-weight:900; color:#0b3a8f; font-size:11px;">${a.barcode}</div>
+              <div style="font-size:10px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${a.desc || '---'}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+let html5QrCode;
+
+function startCameraScanner() {
+  const readerDiv = document.getElementById('reader');
+  readerDiv.style.display = 'block'; // Ipakita yung camera box
+
+  html5QrCode = new Html5Qrcode("reader");
+  const config = { fps: 10, qrbox: { width: 250, height: 150 } };
+
+  html5QrCode.start(
+    { facingMode: "environment" }, // Gamitin ang back camera
+    config,
+    (decodedText) => {
+      // Kapag may na-scan na barcode
+      document.getElementById('scannerInput').value = decodedText;
+      
+      // I-trigger yung audit logic natin
+      const event = { keyCode: 13, target: document.getElementById('scannerInput') };
+      handleQuickAudit(event);
+      
+      // Stop camera pagkatapos ng isang scan para makatipid sa battery
+      stopCameraScanner();
+    },
+    (errorMessage) => { /* Ignore errors habang naghahanap ng barcode */ }
+  ).catch(err => {
+    alert("Hindi mabuksan ang camera. Check permissions.");
+    console.error(err);
+  });
+}
+
+function stopCameraScanner() {
+  if (html5QrCode) {
+    html5QrCode.stop().then(() => {
+      document.getElementById('reader').style.display = 'none';
+    });
+  }
+}
+
+</script>
+</body>
+</html>
